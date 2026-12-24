@@ -78,20 +78,17 @@ def parse_resorts_from_soup(soup, region_name):
     found = []
     seen_ids = set()
 
-    # Remove sidebar / ranking / navigation blocks
-    for tag in soup.select("aside, nav, footer, .ranking, .side, #side"):
-        tag.decompose()
-
     links = soup.select("a[href*='/guide/htm/']")
-    skipped = {"not_main": 0, "dup": 0, "bad_name": 0, "ranking": 0, "region": 0, "no_table": 0}
+    skipped = {"no_id": 0, "dup": 0, "bad_name": 0, "ranking": 0, "region": 0, "no_table": 0}
 
     for link in links:
         href = link.get("href", "")
         full_url = urljoin(BASE_URL, href.split("?")[0])
 
-        id_match = re.search(r"/guide/htm/(r\d+s?)\.htm$", full_url)
+        # Extract resort ID anywhere in /guide/htm/... (works with any suffix)
+        id_match = re.search(r"/guide/htm/(r\d+[a-z]?)", full_url)
         if not id_match:
-            skipped["not_main"] += 1
+            skipped["no_id"] += 1
             continue
 
         resort_id = id_match.group(1)
@@ -105,12 +102,12 @@ def parse_resorts_from_soup(soup, region_name):
             skipped["bad_name"] += 1
             continue
 
-        # Block sidebar ranking items (e.g. "2 かたしな高原...", "4位 ルスツリゾート...")
+        # Skip ranking entries (e.g. "2 かたしな高原...", "4位 ルスツリゾート...")
         if re.match(r"^\d+[\s位.]", norm_name):
             skipped["ranking"] += 1
             continue
 
-        # Block out-of-region prefectures mentioned in the link text
+        # Skip out-of-region prefectures mentioned in the link text
         if any(bad in norm_name for bad in OUT_OF_REGION):
             skipped["region"] += 1
             continue
@@ -133,7 +130,6 @@ def parse_resorts_from_soup(soup, region_name):
 
         container_text = container.get_text(" ", strip=True)
         pref_match = re.search(r"(青森|岩手|秋田|山形|宮城|福島|新潟|長野)県", container_text)
-
         if pref_match:
             pref_ja = pref_match.group(0)
         elif region_name == "Niigata":
