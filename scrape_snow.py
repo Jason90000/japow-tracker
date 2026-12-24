@@ -26,6 +26,7 @@ REGIONS = [
 STATUS_MAP = {
     "全面滑走可": "Open (Full)",
     "一部滑走可": "Open (Partial)",
+    "一部滑走不可": "Open (Partial)",
     "滑走不可": "Closed",
     "オープン前": "Pre-season",
     "一時運休": "Suspended",
@@ -40,6 +41,11 @@ QUALITY_MAP = {
     "人工雪": "Artificial Snow",
     "アイスバーン": "Icy",
     "ザラメ": "Corn / Spring Snow",
+}
+
+SKIP_NAMES = {
+    "口コミ", "格安リフト券", "リフト券", "クーポン", "天気",
+    "コース", "積雪情報", "詳細", "もっと見る", "写真", "動画",
 }
 
 
@@ -60,20 +66,25 @@ def extract_row_value(table, label_keyword):
 
 def parse_resorts_from_soup(soup, region_name):
     found = []
-    # Each resort card/block links to /guide/htm/rXXXXs.htm
-    links = soup.select("a[href*='/guide/htm/']")
-    seen_urls = set()
+    seen_ids = set()
 
-    for link in links:
+    # Match ONLY the main resort page URL (e.g. /guide/htm/r0012s.htm), not sub-pages
+    for link in soup.select("a[href*='/guide/htm/']"):
         href = link.get("href", "")
         if not href:
             continue
         full_url = urljoin(BASE_URL, href.split("?")[0])
-        if full_url in seen_urls:
+
+        id_match = re.search(r"/guide/htm/(r\d+s?)\.htm$", full_url)
+        if not id_match:
+            continue
+
+        resort_id = id_match.group(1)
+        if resort_id in seen_ids:
             continue
 
         name_ja = link.get_text(" ", strip=True)
-        if not name_ja or len(name_ja) < 2:
+        if not name_ja or len(name_ja) < 2 or name_ja in SKIP_NAMES:
             continue
 
         # Walk up to the surrounding card container that holds the snow table
@@ -91,7 +102,7 @@ def parse_resorts_from_soup(soup, region_name):
         if table is None:
             continue
 
-        seen_urls.add(full_url)
+        seen_ids.add(resort_id)
 
         depth_raw = extract_row_value(table, "積雪深")
         diff_raw = extract_row_value(table, "前日の積雪差")
@@ -102,10 +113,6 @@ def parse_resorts_from_soup(soup, region_name):
         container_text = container.get_text(" ", strip=True) if container else ""
         pref_match = re.search(r"(青森|岩手|秋田|山形|宮城|福島|新潟|長野)県", container_text)
         pref_ja = pref_match.group(0) if pref_match else region_name
-
-        # Unique slug from resort guide URL (e.g. r0012s)
-        id_match = re.search(r"(r\d+s?)", full_url)
-        resort_id = id_match.group(1) if id_match else name_ja
 
         found.append({
             "id": resort_id,
