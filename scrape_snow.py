@@ -2,101 +2,177 @@ import json
 import re
 import time
 from datetime import datetime, timezone
+from urllib.parse import urljoin
+
 import requests
 from bs4 import BeautifulSoup
 
-HEADERS = {"User-Agent": "JapowTrackerBot/1.0 (+https://jason90000.github.io/japow-tracker/)"}
-
-# Each entry maps a SnowJapan report URL to the resort names to slice out of the page text
-SOURCES = {
-    "hakuba": {
-        "url": "https://www.snowjapan.com/daily-snow-and-weather-reports/hakuba-now-latest-report",
-        "resorts": {
-            "hakuba-goryu": ["ABLE Hakuba Goryu", "Hakuba Goryu"],
-            "hakuba-happo-one": ["Hakuba Happo-one", "Happo-one"],
-            "tsugaike": ["Tsugaike"],
-        },
-    },
-    "yuzawa": {
-        "url": "https://www.snowjapan.com/daily-snow-and-weather-reports/yuzawa-now-latest-report",
-        "resorts": {
-            "kagura": ["Kagura"],
-            "naeba": ["Naeba"],
-        },
-    },
-    "nozawa": {
-        "url": "https://www.snowjapan.com/daily-snow-and-weather-reports/nozawa-now-latest-report",
-        "resorts": {
-            "nozawa-onsen": ["Nozawa Onsen"],
-        },
-    },
-    "shiga-kogen": {
-        "url": "https://www.snowjapan.com/daily-snow-and-weather-reports/shiga-kogen-now-latest-report",
-        "resorts": {
-            "shiga-kogen": ["Operations according to the official site"],
-        },
-    },
-    "zao": {
-        "url": "https://www.snowjapan.com/daily-snow-and-weather-reports/zao-now-latest-report",
-        "resorts": {
-            "zao-onsen": ["Ski area operations"],
-        },
-    },
+BASE_URL = "https://surfsnow.jp"
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/128.0.0.0 Safari/537.36"
+    ),
+    "Accept-Language": "ja,en-US;q=0.9,en;q=0.8",
 }
 
-def find_cm(pattern, text):
-    m = re.search(pattern, text, re.IGNORECASE)
-    return int(m.group(1)) if m else None
+REGIONS = [
+    {"region": "Tohoku", "url": "https://surfsnow.jp/search/list/spl_snow.php?areacdl=2"},
+    {"region": "Niigata", "url": "https://surfsnow.jp/search/list/spl_snow.php?kencd=29"},
+    {"region": "Nagano", "url": "https://surfsnow.jp/search/list/spl_snow.php?kencd=26"},
+]
 
-def parse_section(section_text):
-    return {
-        "top_cm": find_cm(r"(?:Top|Alpsdaira|Kurobishi|Yamabiko)[^0-9]{0,25}(\d+)\s*cm", section_text),
-        "base_cm": find_cm(r"(?:Base|Gondola base)[^0-9]{0,25}(\d+)\s*cm", section_text),
-        "new_cm": find_cm(r"New snowfall[^0-9]{0,40}(\d+)\s*cm", section_text),
-        "excerpt": section_text[:280].strip(),
-    }
+STATUS_MAP = {
+    "全面滑走可": "Open (Full)",
+    "一部滑走可": "Open (Partial)",
+    "滑走不可": "Closed",
+    "オープン前": "Pre-season",
+    "一時運休": "Suspended",
+    "営業終了": "Season Ended",
+}
 
-def slice_resort(full_text, anchors):
-    for anchor in anchors:
-        idx = full_text.find(anchor)
-        if idx != -1:
-            return full_text[idx:idx + 700]
-    return ""
+QUALITY_MAP = {
+    "パウダースノー": "Powder",
+    "乾雪": "Dry Snow",
+    "湿雪": "Wet Snow",
+    "新雪": "Fresh Snow",
+    "人工雪": "Artificial Snow",
+    "アイスバーン": "Icy",
+    "ザラメ": "Corn / Spring Snow",
+}
+
+
+def parse_int(text):
+    if not text:
+        return None
+    m = re.search(r"[+-]?\d+", text.replace(",", ""))
+    return int(m.group(0)) if m else None
+
+
+def extract_row_value(table, label_keyword):
+    for tr in table.find_all("tr"):
+        cells = [c.get_text(" ", strip=True) for c in tr.find_all(["th", "td"])]
+        if len(cells) >= 2 and label_keyword in cells[0]:
+            return cells[1]  # First date column = latest day
+    return None
+
+
+def parse_resorts_from_soup(soup, region_name):
+    found = []
+    # Each resort card/block links to /guide/htm/rXXXXs.htm
+    links = soup.select("a[href*='/guide/htm/']")
+    seen_urls = set()
+
+    for link in links:
+        href = link.get("href", "")
+        if not href:
+            continue
+        full_url = urljoin(BASE_URL, href.split("?")[0])
+        if full_url in seen_urls:
+            continue
+
+        name_ja = link.get_text(" ", strip=True)
+        if not name_ja or len(name_ja) < 2:
+            continue
+
+        # Walk up to the surrounding card container that holds the snow table
+        container = link.parent
+        table = None
+        for _ in range(6):
+            if container is None:
+                break
+            t = container.find("table")
+            if t and "積雪深" in t.get_text():
+                table = t
+                break
+            container = container.parent
+
+        if table is None:
+            continue
+
+        seen_urls.add(full_url)
+
+        depth_raw = extract_row_value(table, "積雪深")
+        diff_raw = extract_row_value(table, "前日の積雪差")
+        quality_raw = extract_row_value(table, "雪質")
+        status_raw = extract_row_value(table, "ゲレンデ状況")
+
+        # Try to extract prefecture label like [新潟県] / ［長野県］
+        container_text = container.get_text(" ", strip=True) if container else ""
+        pref_match = re.search(r"(青森|岩手|秋田|山形|宮城|福島|新潟|長野)県", container_text)
+        pref_ja = pref_match.group(0) if pref_match else region_name
+
+        # Unique slug from resort guide URL (e.g. r0012s)
+        id_match = re.search(r"(r\d+s?)", full_url)
+        resort_id = id_match.group(1) if id_match else name_ja
+
+        found.append({
+            "id": resort_id,
+            "name_ja": name_ja,
+            "region": region_name,
+            "prefecture_ja": pref_ja,
+            "snow_depth_cm": parse_int(depth_raw),
+            "daily_diff_cm": parse_int(diff_raw),
+            "snow_quality_ja": quality_raw or None,
+            "snow_quality": QUALITY_MAP.get(quality_raw, quality_raw) if quality_raw else None,
+            "slope_status_ja": status_raw or None,
+            "slope_status": STATUS_MAP.get(status_raw, status_raw) if status_raw else "Check Official Site",
+            "source_url": full_url,
+        })
+
+    return found
+
+
+def fetch_region(region_name, base_url, max_pages=10):
+    all_resorts = []
+    seen_ids = set()
+
+    for page in range(1, max_pages + 1):
+        sep = "&" if "?" in base_url else "?"
+        url = base_url if page == 1 else f"{base_url}{sep}page={page}"
+        try:
+            resp = requests.get(url, headers=HEADERS, timeout=20)
+            resp.raise_for_status()
+            resp.encoding = resp.apparent_encoding or "utf-8"
+            soup = BeautifulSoup(resp.text, "html.parser")
+            batch = parse_resorts_from_soup(soup, region_name)
+
+            new_items = [r for r in batch if r["id"] not in seen_ids]
+            if not new_items:
+                break
+
+            for item in new_items:
+                seen_ids.add(item["id"])
+                all_resorts.append(item)
+
+            print(f"[{region_name}] page {page}: +{len(new_items)} resorts (total {len(all_resorts)})")
+        except Exception as exc:
+            print(f"[{region_name}] page {page} ERR: {exc}")
+            break
+
+        time.sleep(1.5)  # Polite delay
+
+    return all_resorts
+
 
 def main():
+    resorts_list = []
+    for cfg in REGIONS:
+        resorts_list.extend(fetch_region(cfg["region"], cfg["url"]))
+
     output = {
         "updated_at": datetime.now(timezone.utc).isoformat(),
-        "resorts": {},
+        "source": "SURF&SNOW (surfsnow.jp/search/list/spl_snow.php)",
+        "total_resorts": len(resorts_list),
+        "resorts": resorts_list,
     }
-
-    for area, cfg in SOURCES.items():
-        try:
-            resp = requests.get(cfg["url"], headers=HEADERS, timeout=15)
-            resp.raise_for_status()
-            soup = BeautifulSoup(resp.text, "html.parser")
-            text = soup.get_text(" ", strip=True)
-
-            # Grab the report date (e.g. "Thursday 24th December 2026")
-            date_match = re.search(
-                r"(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s+\d{1,2}(?:st|nd|rd|th)\s+\w+\s+20\d{2}",
-                text,
-            )
-            report_date = date_match.group(0) if date_match else None
-
-            for resort_id, anchors in cfg["resorts"].items():
-                chunk = slice_resort(text, anchors)
-                data = parse_section(chunk) if chunk else {}
-                data["report_date"] = report_date
-                data["source_url"] = cfg["url"]
-                output["resorts"][resort_id] = data
-
-            print(f"OK: {area} ({report_date})")
-        except Exception as exc:
-            print(f"ERR {area}: {exc}")
-        time.sleep(2)
 
     with open("snow_data.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
+
+    print(f"Saved {len(resorts_list)} resorts to snow_data.json")
+
 
 if __name__ == "__main__":
     main()
