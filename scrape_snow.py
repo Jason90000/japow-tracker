@@ -23,6 +23,10 @@ REGIONS = [
     {"region": "Nagano", "url": "https://surfsnow.jp/search/list/spl_snow.php?kencd=26"},
 ]
 
+ALLOWED_PREFS = {
+    "青森県", "岩手県", "秋田県", "山形県", "宮城県", "福島県", "新潟県", "長野県"
+}
+
 STATUS_MAP = {
     "全面滑走可": "Open (Full)",
     "一部滑走可": "Open (Partial)",
@@ -68,7 +72,10 @@ def parse_resorts_from_soup(soup, region_name):
     found = []
     seen_ids = set()
 
-    # Match ONLY the main resort page URL (e.g. /guide/htm/r0012s.htm), not sub-pages
+    # Remove sidebar / ranking / header / footer blocks before scanning
+    for tag in soup.select("aside, nav, footer, .ranking, .side, #side"):
+        tag.decompose()
+
     for link in soup.select("a[href*='/guide/htm/']"):
         href = link.get("href", "")
         if not href:
@@ -87,10 +94,18 @@ def parse_resorts_from_soup(soup, region_name):
         if not name_ja or len(name_ja) < 2 or name_ja in SKIP_NAMES:
             continue
 
-        # Walk up to the surrounding card container that holds the snow table
+        # Skip ranking entries (e.g. "4位 ...", "2 かたしな高原...")
+        if re.match(r"^\d+\s*位?", name_ja):
+            continue
+
+        # Skip resorts from outside Tohoku / Niigata / Nagano (e.g. Hokkaido, Gunma)
+        if any(bad in name_ja for bad in ("北海道", "群馬", "栃木", "岐阜", "山梨", "静岡", "石川", "富山", "福井", "滋賀", "兵庫", "広島")):
+            continue
+
+        # Walk up up to 4 levels to find the resort's OWN snow table
         container = link.parent
         table = None
-        for _ in range(6):
+        for _ in range(4):
             if container is None:
                 break
             t = container.find("table")
@@ -102,17 +117,24 @@ def parse_resorts_from_soup(soup, region_name):
         if table is None:
             continue
 
+        # Skip if the matched table is shared by multiple different resort links
+        if len(container.select("a[href*='/guide/htm/']")) > 10:
+            continue
+
+        container_text = container.get_text(" ", strip=True)
+        pref_match = re.search(r"(青森|岩手|秋田|山形|宮城|福島|新潟|長野)県", container_text)
+        if not pref_match:
+            continue
+        pref_ja = pref_match.group(0)
+        if pref_ja not in ALLOWED_PREFS:
+            continue
+
         seen_ids.add(resort_id)
 
         depth_raw = extract_row_value(table, "積雪深")
         diff_raw = extract_row_value(table, "前日の積雪差")
         quality_raw = extract_row_value(table, "雪質")
         status_raw = extract_row_value(table, "ゲレンデ状況")
-
-        # Try to extract prefecture label like [新潟県] / ［長野県］
-        container_text = container.get_text(" ", strip=True) if container else ""
-        pref_match = re.search(r"(青森|岩手|秋田|山形|宮城|福島|新潟|長野)県", container_text)
-        pref_ja = pref_match.group(0) if pref_match else region_name
 
         found.append({
             "id": resort_id,
