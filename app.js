@@ -328,6 +328,38 @@ function openProfile(id) {
   document.getElementById('prof-source').textContent = r.source;
   const noteEl = document.getElementById('prof-note');
   if (r.note) { noteEl.textContent = r.note; noteEl.classList.remove('hidden'); } else noteEl.classList.add('hidden');
+
+  // Live Camera card (dedicated profile page only)
+  const camCard = document.getElementById('prof-cam-card');
+  const camLink = document.getElementById('prof-cam-link');
+  const camWrap = document.getElementById('prof-cam-embed-wrap');
+  const camIframe = document.getElementById('prof-cam-iframe');
+  const camFallback = document.getElementById('prof-cam-fallback');
+
+  if (camCard) {
+    if (r.liveCamUrl || r.camEmbed) {
+      camCard.classList.remove('hidden');
+      if (r.liveCamUrl) {
+        camLink.href = r.liveCamUrl;
+        camLink.classList.remove('hidden');
+      } else {
+        camLink.classList.add('hidden');
+      }
+      if (r.camEmbed) {
+        camIframe.src = r.camEmbed;
+        camWrap.classList.remove('hidden');
+        camFallback.classList.add('hidden');
+      } else {
+        camIframe.src = '';
+        camWrap.classList.add('hidden');
+        camFallback.classList.remove('hidden');
+      }
+    } else {
+      camIframe.src = '';
+      camCard.classList.add('hidden');
+    }
+  }
+
   document.getElementById('directory-view').classList.add('hidden');
   document.getElementById('profile-view').classList.remove('hidden');
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -336,6 +368,8 @@ function openProfile(id) {
 
 function showDir() {
   state.activeId = null;
+  const camIframe = document.getElementById('prof-cam-iframe');
+  if (camIframe) camIframe.src = '';
   document.getElementById('profile-view').classList.add('hidden');
   document.getElementById('directory-view').classList.remove('hidden');
   if (state.view === 'map' && map) setTimeout(() => map.invalidateSize(), 80);
@@ -355,6 +389,7 @@ async function loadSnowJson() {
 
       const pref = PREF_MAP[item.prefecture_ja] || item.region;
       const note = [item.snow_quality && item.snow_quality !== '-' ? `Quality: ${item.snow_quality}` : null].filter(Boolean).join(' · ');
+      const camUrl = item.live_cam_url || (item.source_url ? item.source_url.replace(/we\.htm$/, 'lc.htm') : null);
       let local = null;
       for (const [k, id] of Object.entries(JA_ALIAS)) {
         if (cleanName.includes(k)) { local = RESORTS.find(x => x.id === id); if (local) break; }
@@ -367,6 +402,7 @@ async function loadSnowJson() {
         local.updated = `SURF&SNOW (${dt})`;
         if (note) local.note = note;
         local.source = `SURF&SNOW — ${item.source_url}`;
+        local.liveCamUrl = camUrl;
       } else {
         const [lat, lon] = PREF_LL[pref] || [36.6513, 138.1810];
         RESORTS.push({
@@ -375,7 +411,8 @@ async function loadSnowJson() {
           updated: `SURF&SNOW (${dt})`, summitSnow: item.snow_depth_cm, baseSnow: item.snow_depth_cm,
           dailyDiff: item.daily_diff_cm ?? null, openSlopes: null, openLifts: null,
           note: note || 'Approximate coordinates for forecast & map pin.',
-          station: `See Google Maps for ${item.name_ja}`, website: item.source_url, source: `SURF&SNOW — ${item.source_url}`
+          station: `See Google Maps for ${item.name_ja}`, website: item.source_url, source: `SURF&SNOW — ${item.source_url}`,
+          liveCamUrl: camUrl
         });
       }
     });
