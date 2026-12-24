@@ -33,6 +33,9 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     #resort-map { z-index: 1; }
+    .dark .leaflet-tile-pane {
+      filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-[#F5F7FA] text-slate-900 dark:bg-[#0B1120] dark:text-slate-100 transition-colors duration-200">
@@ -415,10 +418,11 @@
 
     function syncMapTiles() {
       if (!map) return;
-      const dark = document.documentElement.classList.contains('dark');
-      const url = dark ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png' : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
       if (tileLayer) map.removeLayer(tileLayer);
-      tileLayer = L.tileLayer(url, { attribution: '&copy; OSM &copy; CARTO', maxZoom: 18 }).addTo(map);
+      tileLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors',
+        maxZoom: 18
+      }).addTo(map);
     }
 
     function renderMap(list) {
@@ -657,7 +661,6 @@
       document.getElementById('theme-toggle-btn').onclick = () => {
         const dark = document.documentElement.classList.toggle('dark');
         localStorage.setItem('japow_theme', dark ? 'dark' : 'light');
-        syncMapTiles();
         if (lastFc && state.activeId) drawChart(lastFc.labels, lastFc.snow, lastFc.daily);
       };
       document.getElementById('bento-deepest').onclick = () => hiIds.deepest && openProfile(hiIds.deepest);
