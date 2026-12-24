@@ -1,72 +1,6 @@
-const mapsDirUrl = (n, p) =>
-  `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(n + ' ' + p + ' Japan')}`;
-const mapsAreaUrl = (lat, lon) =>
-  `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`;
-const siteSearchUrl = (n, p) =>
-  `https://www.google.com/search?q=${encodeURIComponent(n + ' ' + p + ' ski resort official site')}`;
-
-const PREF_MAP = {
-  '青森県': 'Aomori',
-  '岩手県': 'Iwate',
-  '秋田県': 'Akita',
-  '山形県': 'Yamagata',
-  '宮城県': 'Miyagi',
-  '福島県': 'Fukushima',
-  '新潟県': 'Niigata',
-  '長野県': 'Nagano',
-};
-
-const PREF_LL = {
-  Aomori: [40.8222, 140.7474],
-  Iwate: [39.7036, 141.1527],
-  Akita: [39.7186, 140.1024],
-  Yamagata: [38.2404, 140.3633],
-  Miyagi: [38.2682, 140.8694],
-  Fukushima: [37.7503, 140.4676],
-  Niigata: [37.9162, 139.0364],
-  Nagano: [36.6513, 138.1810],
-};
-
-const JA_ALIAS = {
-  '白馬五竜': 'able-hakuba-goryu',
-  '八方尾根': 'hakuba-happo-one',
-  '栂池': 'tsugaike',
-  '志賀高原': 'shiga-kogen',
-  '野沢温泉': 'nozawa-onsen',
-  'コルチナ': 'hakuba-cortina',
-  '岩岳': 'hakuba-iwatake',
-  '乗鞍温泉': 'hakuba-norikura',
-  '爺ガ岳': 'jigatake',
-  '鹿島槍': 'kashimayari',
-  'かぐら': 'kagura',
-  'ガーラ湯沢': 'gala-yuzawa',
-  '石打丸山': 'ishiuchi-maruyama',
-  '湯沢高原': 'yuzawa-kogen',
-  '苗場': 'naeba',
-  '蔵王温泉': 'zao-onsen',
-  '八甲田': 'hakkoda',
-  '安比高原': 'appi-kogen',
-  '夏油高原': 'geto-kogen',
-  '雫石': 'shizukuishi',
-  'たざわ湖': 'tazawako',
-  '天元台': 'tengendai-kogen',
-  '月山': 'gassan',
-  'ネコマ': 'nekoma-mountain',
-  'グランデコ': 'grandeco',
-  '猪苗代': 'inawashiro',
-  '赤倉観光': 'myoko-akakura-kanko',
-  '妙高杉ノ原': 'myoko-suginohara',
-  'ロッテアライ': 'lotte-arai',
-  '舞子': 'maiko',
-  '岩原': 'iwappara',
-  'シャルマン火打': 'charmant-hiuchi',
-  '関温泉': 'seki-onsen',
-  '斑尾': 'madarao',
-  'タングラム': 'tangram',
-  '竜王': 'ryuoo',
-  '軽井沢プリンス': 'karuizawa-prince',
-  '菅平': 'sugadaira-kogen',
-};
+const mapsDirUrl = (n, p) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(n + ' ' + p + ' Japan')}`;
+const mapsAreaUrl = (lat, lon) => `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`;
+const siteSearchUrl = (n, p) => `https://www.google.com/search?q=${encodeURIComponent(n + ' ' + p + ' ski resort official site')}`;
 
 const RESORTS = [
   // Nagano
@@ -87,7 +21,6 @@ const RESORTS = [
   { id: 'sugadaira-kogen', name: 'Sugadaira Kogen', region: 'Nagano', prefecture: 'Nagano', area: 'Ueda', lat: 36.5297, lon: 138.3347, station: 'Ueda (~55m bus)', website: 'https://sugadaira-snowresort.com/' },
   { id: 'norikura-kogen', name: 'Norikura Kogen', region: 'Nagano', prefecture: 'Nagano', area: 'Matsumoto', lat: 36.1205, lon: 137.6248, station: 'Shin-Shimashima (~50m)', website: 'https://www.norikura.co.jp/' },
   { id: 'kijimadaira', name: 'Kijimadaira', region: 'Nagano', prefecture: 'Nagano', area: 'Kijimadaira', lat: 36.8351, lon: 138.4148, station: 'Iiyama (~20m)', website: siteSearchUrl('Kijimadaira Ski Resort', 'Nagano') },
-
   // Niigata
   { id: 'kagura', name: 'Kagura Ski Resort', region: 'Niigata', prefecture: 'Niigata', area: 'Yuzawa', lat: 36.8482, lon: 138.7865, verified: true, status: 'Open (Limited)', updated: 'Dec 23, 2026', summitSnow: 40, baseSnow: 20, openSlopes: 1, openLifts: 2, station: 'Echigo-Yuzawa (~25m)', website: 'https://www.princehotels.co.jp/ski/kagura/', source: 'SnowJapan (Dec 23, 2026)' },
   { id: 'gala-yuzawa', name: 'GALA Yuzawa', region: 'Niigata', prefecture: 'Niigata', area: 'Echigo-Yuzawa', lat: 36.9499, lon: 138.7988, verified: true, status: 'Closed', updated: 'Dec 23, 2026', summitSnow: null, baseSnow: null, openSlopes: 0, openLifts: 0, station: 'GALA Yuzawa (Direct)', website: 'https://gala.co.jp/', source: 'SnowJapan (Dec 23, 2026)' },
@@ -101,7 +34,6 @@ const RESORTS = [
   { id: 'iwappara', name: 'Iwappara', region: 'Niigata', prefecture: 'Niigata', area: 'Yuzawa', lat: 36.9219, lon: 138.8286, station: 'Echigo-Yuzawa (~10m)', website: 'https://www.iwappara.com/' },
   { id: 'charmant-hiuchi', name: 'Charmant Hiuchi', region: 'Niigata', prefecture: 'Niigata', area: 'Itoigawa', lat: 36.9688, lon: 138.0185, station: 'Nou (~30m bus)', website: 'https://charmant-hiuchi.jp/' },
   { id: 'seki-onsen', name: 'Seki Onsen', region: 'Niigata', prefecture: 'Niigata', area: 'Myoko', lat: 36.9195, lon: 138.1741, station: 'Myoko-Kogen (~15m)', website: 'https://www.sekionsen.com/' },
-
   // Tohoku
   { id: 'zao-onsen', name: 'Zao Onsen', region: 'Tohoku', prefecture: 'Yamagata', area: 'Mt. Zao', lat: 38.1704, lon: 140.3982, verified: true, status: 'Pre-season', updated: 'Dec 23, 2026', summitSnow: null, baseSnow: 95, openSlopes: 0, openLifts: 0, station: 'Yamagata (~40m bus)', website: 'https://www.zao-ski.or.jp/', source: 'SnowJapan (Dec 23, 2026)' },
   { id: 'hakkoda', name: 'Hakkoda Ski Area', region: 'Tohoku', prefecture: 'Aomori', area: 'Hakkoda', lat: 40.6691, lon: 140.8495, station: 'Shin-Aomori (~60m)', website: 'https://www.hakkoda-ropeway.jp/' },
@@ -122,14 +54,37 @@ const RESORTS = [
   { id: 'inawashiro', name: 'Inawashiro', region: 'Tohoku', prefecture: 'Fukushima', area: 'Inawashiro', lat: 37.5718, lon: 140.1197, station: 'Inawashiro (~15m)', website: 'https://www.inawashiro-ski.com/' },
   { id: 'aizu-takatsue', name: 'Aizu Takatsue', region: 'Tohoku', prefecture: 'Fukushima', area: 'Minamiaizu', lat: 37.0942, lon: 139.6194, station: 'Aizukogen-Ozeguchi (~30m)', website: 'https://takatsue.jp/' },
 ].map(r => ({
-  verified: false,
-  status: 'Pending',
-  updated: 'Check official site',
-  summitSnow: null,
-  baseSnow: null,
-  dailyDiff: null,
-  openSlopes: null,
-  openLifts: null,
-  source: 'Pending live SURF&SNOW feed',
-  ...r,
+  verified: false, status: 'Pending', updated: 'Check official site',
+  summitSnow: null, baseSnow: null, dailyDiff: null, openSlopes: null, openLifts: null,
+  source: 'Pending live SURF&SNOW feed', ...r
 }));
+
+const PREF_MAP = {
+  '青森県': 'Aomori', '岩手県': 'Iwate', '秋田県': 'Akita', '山形県': 'Yamagata',
+  '宮城県': 'Miyagi', '福島県': 'Fukushima', '新潟県': 'Niigata', '長野県': 'Nagano'
+};
+
+const PREF_LL = {
+  Aomori: [40.8222, 140.7474], Iwate: [39.7036, 141.1527], Akita: [39.7186, 140.1024],
+  Yamagata: [38.2404, 140.3633], Miyagi: [38.2682, 140.8694], Fukushima: [37.7503, 140.4676],
+  Niigata: [37.9162, 139.0364], Nagano: [36.6513, 138.1810]
+};
+
+const JA_ALIAS = {
+  '白馬五竜': 'able-hakuba-goryu', '八方尾根': 'hakuba-happo-one', '栂池': 'tsugaike',
+  'つがいけ': 'tsugaike', '志賀高原': 'shiga-kogen', '野沢温泉': 'nozawa-onsen',
+  'コルチナ': 'hakuba-cortina', '岩岳': 'hakuba-iwatake', '乗鞍温泉': 'hakuba-norikura',
+  '爺ガ岳': 'jigatake', '鹿島槍': 'kashimayari', 'かぐら': 'kagura',
+  'ガーラ湯沢': 'gala-yuzawa', 'GALA湯沢': 'gala-yuzawa', '石打丸山': 'ishiuchi-maruyama',
+  '湯沢高原': 'yuzawa-kogen', '苗場': 'naeba', '蔵王温泉': 'zao-onsen',
+  '八甲田': 'hakkoda', '安比高原': 'appi-kogen', '夏油高原': 'geto-kogen',
+  '雫石': 'shizukuishi', 'たざわ湖': 'tazawako', '天元台': 'tengendai-kogen',
+  '月山': 'gassan', 'ネコマ': 'nekoma-mountain', 'グランデコ': 'grandeco',
+  '猪苗代': 'inawashiro', '赤倉観光': 'myoko-akakura-kanko', '妙高杉ノ原': 'myoko-suginohara',
+  'ロッテアライ': 'lotte-arai', 'アライマウンテン': 'lotte-arai', '舞子': 'maiko',
+  '岩原': 'iwappara', 'シャルマン火打': 'charmant-hiuchi', '関温泉': 'seki-onsen',
+  '斑尾': 'madarao', 'タングラム': 'tangram', '竜王': 'ryuoo',
+  '軽井沢プリンス': 'karuizawa-prince', '菅平': 'sugadaira-kogen', 'たかつえ': 'aizu-takatsue',
+  '阿仁': 'ani', 'えぼし': 'miyagi-zao-eboshi', 'スプリングバレー仙台': 'spring-valley-sendai',
+  '大鰐温泉': 'owani-onsen', '青森スプリング': 'aomori-spring', '八幡平リゾート': 'hachimantai-resort'
+};
