@@ -170,6 +170,7 @@ def parse_resorts_from_soup(soup, region_name):
             "slope_status_ja": None if status_raw in (None, "-") else status_raw,
             "slope_status": "Pending" if status_raw in (None, "-") else STATUS_MAP.get(status_raw, status_raw),
             "source_url": full_url,
+            "live_cam_url": f"{BASE_URL}/guide/htm/{resort_id}lc.htm",
         })
 
     print(f"  [{region_name}] links={len(links)} kept={len(found)} skipped={skipped}")
