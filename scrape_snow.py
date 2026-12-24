@@ -38,9 +38,11 @@ STATUS_MAP = {
     "一部滑走可": "Open (Partial)",
     "一部滑走不可": "Open (Partial)",
     "滑走不可": "Closed",
+    "閉鎖中": "Closed",
     "オープン前": "Pre-season",
     "一時運休": "Suspended",
     "営業終了": "Season Ended",
+    "シーズン終了": "Season Ended",
 }
 
 QUALITY_MAP = {
@@ -51,11 +53,14 @@ QUALITY_MAP = {
     "人工雪": "Artificial Snow",
     "アイスバーン": "Icy",
     "ザラメ": "Corn / Spring Snow",
+    "シャバ雪": "Slushy Snow",
 }
 
 SKIP_NAMES = {
     "口コミ", "格安リフト券", "リフト券", "クーポン", "天気",
-    "コース", "積雪情報", "詳細", "もっと見る", "写真", "動画",
+    "コース", "コースマップ", "積雪情報", "ゲレンデ情報", "詳細",
+    "もっと見る", "写真", "動画", "アクセス", "アクセスマップ",
+    "宿泊", "温泉", "基本情報", "料金", "リフト料金", "レンタル", "MAP",
 }
 
 
@@ -85,8 +90,8 @@ def parse_resorts_from_soup(soup, region_name):
         href = link.get("href", "")
         full_url = urljoin(BASE_URL, href.split("?")[0])
 
-        # Extract resort ID anywhere in /guide/htm/... (works with any suffix)
-        id_match = re.search(r"/guide/htm/(r\d+[a-z]?)", full_url)
+        # Keep ONLY the main weather/snow page (we.htm) and skip m.htm ("アクセス")
+        id_match = re.search(r"/guide/htm/(r\d+)we\.htm$", full_url)
         if not id_match:
             skipped["no_id"] += 1
             continue
@@ -99,6 +104,9 @@ def parse_resorts_from_soup(soup, region_name):
         name_ja = link.get_text(" ", strip=True)
         norm_name = unicodedata.normalize("NFKC", name_ja).strip()
         if not norm_name or len(norm_name) < 2 or norm_name in SKIP_NAMES:
+            skipped["bad_name"] += 1
+            continue
+        if "アクセス" in norm_name:
             skipped["bad_name"] += 1
             continue
 
@@ -157,10 +165,10 @@ def parse_resorts_from_soup(soup, region_name):
             "prefecture_ja": pref_ja,
             "snow_depth_cm": parse_int(depth_raw),
             "daily_diff_cm": parse_int(diff_raw),
-            "snow_quality_ja": quality_raw or None,
-            "snow_quality": QUALITY_MAP.get(quality_raw, quality_raw) if quality_raw else None,
-            "slope_status_ja": status_raw or None,
-            "slope_status": STATUS_MAP.get(status_raw, status_raw) if status_raw else "Check Official Site",
+            "snow_quality_ja": None if quality_raw in (None, "-") else quality_raw,
+            "snow_quality": None if quality_raw in (None, "-") else QUALITY_MAP.get(quality_raw, quality_raw),
+            "slope_status_ja": None if status_raw in (None, "-") else status_raw,
+            "slope_status": "Pending" if status_raw in (None, "-") else STATUS_MAP.get(status_raw, status_raw),
             "source_url": full_url,
         })
 
