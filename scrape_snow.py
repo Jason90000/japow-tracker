@@ -1,6 +1,7 @@
 import json
 import re
 import time
+import unicodedata
 from datetime import datetime, timezone
 from urllib.parse import urljoin
 
@@ -26,6 +27,11 @@ REGIONS = [
 ALLOWED_PREFS = {
     "青森県", "岩手県", "秋田県", "山形県", "宮城県", "福島県", "新潟県", "長野県"
 }
+
+OUT_OF_REGION = (
+    "北海道", "群馬", "栃木", "岐阜", "山梨", "静岡",
+    "石川", "富山", "福井", "滋賀", "兵庫", "広島", "茨城", "埼玉", "東京", "神奈川",
+)
 
 STATUS_MAP = {
     "全面滑走可": "Open (Full)",
@@ -64,7 +70,7 @@ def extract_row_value(table, label_keyword):
     for tr in table.find_all("tr"):
         cells = [c.get_text(" ", strip=True) for c in tr.find_all(["th", "td"])]
         if len(cells) >= 2 and label_keyword in cells[0]:
-            return cells[1]  # First date column = latest day
+            return cells[1]
     return None
 
 
@@ -72,40 +78,47 @@ def parse_resorts_from_soup(soup, region_name):
     found = []
     seen_ids = set()
 
-    # Remove sidebar / ranking / header / footer blocks before scanning
+    # Remove sidebar / ranking / navigation blocks
     for tag in soup.select("aside, nav, footer, .ranking, .side, #side"):
         tag.decompose()
 
-    for link in soup.select("a[href*='/guide/htm/']"):
+    links = soup.select("a[href*='/guide/htm/']")
+    skipped = {"not_main": 0, "dup": 0, "bad_name": 0, "ranking": 0, "region": 0, "no_table": 0}
+
+    for link in links:
         href = link.get("href", "")
-        if not href:
-            continue
         full_url = urljoin(BASE_URL, href.split("?")[0])
 
         id_match = re.search(r"/guide/htm/(r\d+s?)\.htm$", full_url)
         if not id_match:
+            skipped["not_main"] += 1
             continue
 
         resort_id = id_match.group(1)
         if resort_id in seen_ids:
+            skipped["dup"] += 1
             continue
 
         name_ja = link.get_text(" ", strip=True)
-        if not name_ja or len(name_ja) < 2 or name_ja in SKIP_NAMES:
+        norm_name = unicodedata.normalize("NFKC", name_ja).strip()
+        if not norm_name or len(norm_name) < 2 or norm_name in SKIP_NAMES:
+            skipped["bad_name"] += 1
             continue
 
-        # Skip ranking entries (e.g. "4位 ...", "2 かたしな高原...")
-        if re.match(r"^\d+\s*位?", name_ja):
+        # Block sidebar ranking items (e.g. "2 かたしな高原...", "4位 ルスツリゾート...")
+        if re.match(r"^\d+[\s位.]", norm_name):
+            skipped["ranking"] += 1
             continue
 
-        # Skip resorts from outside Tohoku / Niigata / Nagano (e.g. Hokkaido, Gunma)
-        if any(bad in name_ja for bad in ("北海道", "群馬", "栃木", "岐阜", "山梨", "静岡", "石川", "富山", "福井", "滋賀", "兵庫", "広島")):
+        # Block out-of-region prefectures mentioned in the link text
+        if any(bad in norm_name for bad in OUT_OF_REGION):
+            skipped["region"] += 1
             continue
 
-        # Walk up up to 4 levels to find the resort's OWN snow table
+        # Walk up to 6 levels to find the snow depth table
         container = link.parent
         table = None
-        for _ in range(4):
+        for _ in range(6):
             if container is None:
                 break
             t = container.find("table")
@@ -115,18 +128,23 @@ def parse_resorts_from_soup(soup, region_name):
             container = container.parent
 
         if table is None:
-            continue
-
-        # Skip if the matched table is shared by multiple different resort links
-        if len(container.select("a[href*='/guide/htm/']")) > 10:
+            skipped["no_table"] += 1
             continue
 
         container_text = container.get_text(" ", strip=True)
         pref_match = re.search(r"(青森|岩手|秋田|山形|宮城|福島|新潟|長野)県", container_text)
-        if not pref_match:
-            continue
-        pref_ja = pref_match.group(0)
-        if pref_ja not in ALLOWED_PREFS:
+
+        if pref_match:
+            pref_ja = pref_match.group(0)
+        elif region_name == "Niigata":
+            pref_ja = "新潟県"
+        elif region_name == "Nagano":
+            pref_ja = "長野県"
+        else:
+            pref_ja = region_name
+
+        if pref_ja not in ALLOWED_PREFS and region_name == "Tohoku":
+            skipped["region"] += 1
             continue
 
         seen_ids.add(resort_id)
@@ -150,6 +168,7 @@ def parse_resorts_from_soup(soup, region_name):
             "source_url": full_url,
         })
 
+    print(f"  [{region_name}] links={len(links)} kept={len(found)} skipped={skipped}")
     return found
 
 
@@ -180,7 +199,7 @@ def fetch_region(region_name, base_url, max_pages=10):
             print(f"[{region_name}] page {page} ERR: {exc}")
             break
 
-        time.sleep(1.5)  # Polite delay
+        time.sleep(1.5)
 
     return all_resorts
 
