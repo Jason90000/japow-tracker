@@ -1,4 +1,989 @@
-const PREF_JA_TO_EN = {
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JAPOW Tracker — Tohoku, Niigata & Nagano Ski Report</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Chart.js for live 7-day snowfall forecast chart -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            alpine: {
+              bg: '#F4F7FB',
+              navy: '#0F172A',
+              sky: '#0284C7',
+              ice: '#E0F2FE',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F4F7FB;
+      color: #0F172A;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .view-transition {
+      animation: fadeSlideIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+        <!-- Brand Logo -->
+        <button id="nav-home-btn" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-sky-700 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 19l6.5-11 4 6 2.5-3.5L21 19H3z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 11.5l1.5 1 1.5-1" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-lg font-extrabold tracking-tight text-slate-900">JAPOW Tracker</span>
+              <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                Verified Snapshot (Dec 22–23, 2026) + Live Open-Meteo Forecast
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 font-medium">Tohoku · Niigata · Nagano Ski Report</p>
+          </div>
+        </button>
+
+        <!-- Quick Header Summary Stats -->
+        <div class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 flex items-center gap-1.5">
+            <span class="text-slate-500 font-medium hidden md:inline">Resorts</span>
+            <span class="font-bold text-slate-900" id="stat-total-resorts">--</span>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200/80 rounded-xl px-3 py-1.5 flex items-center gap-1.5">
+            <span class="text-emerald-700 font-medium hidden md:inline">Verified Open</span>
+            <span class="font-bold text-emerald-900" id="stat-verified-open">--</span>
+          </div>
+          <div class="bg-sky-50 border border-sky-200/80 rounded-xl px-3 py-1.5 flex items-center gap-1.5">
+            <span class="text-sky-700 font-medium hidden md:inline">Top Snow Depth</span>
+            <span class="font-bold text-sky-900" id="stat-top-snow">-- cm</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="md:hidden bg-emerald-50 border-t border-emerald-200 px-4 py-1 text-center text-[11px] font-semibold text-emerald-800">
+      Verified Snapshot (Dec 22–23, 2026) + Live Open-Meteo Forecast
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== DIRECTORY VIEW ==================== -->
+    <section id="directory-view" class="view-transition">
+      <!-- Intro Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Honshu Powder & Slope Report</h1>
+          <p class="text-sm sm:text-base text-slate-600 mt-1">
+            Live <strong>SURF&amp;SNOW</strong> snow depth (<code>積雪深</code>) &amp; slope status for <strong>Tohoku</strong>, <strong>Niigata</strong>, and <strong>Nagano</strong>. Click any resort for live <strong>Open-Meteo</strong> 7-day forecasts, official site links, and Google Maps directions.
+          </p>
+        </div>
+        <div id="snapshot-pill" class="inline-flex items-center gap-2 text-xs font-medium text-slate-600 bg-white border border-slate-200 px-3 py-2 rounded-xl self-start md:self-auto shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          Snapshot: Dec 22–23, 2026
+        </div>
+      </div>
+
+      <!-- Filter & Sort Bar -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm mb-6 space-y-4">
+        <!-- Region Filter Tabs + Verified Snapshot Toggle -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200/70" id="region-tabs"></div>
+          <label class="inline-flex items-center gap-2.5 cursor-pointer bg-emerald-50/70 border border-emerald-200 px-3.5 py-2 rounded-xl select-none">
+            <input type="checkbox" id="verified-only-toggle" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-emerald-300" />
+            <span class="text-xs sm:text-sm font-semibold text-emerald-900">Verified Data Only</span>
+          </label>
+        </div>
+
+        <!-- Prefecture Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="prefecture-pills"></div>
+
+        <!-- Search, Prefecture Dropdown & Sort Controls -->
+        <div class="flex flex-col sm:flex-row gap-3 pt-3 border-t border-slate-100">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+            </svg>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Search resort, area, or prefecture (e.g. Goryu, Tsugaike, Kagura, Zao)..."
+              class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition"
+            />
+          </div>
+
+          <select id="prefecture-select" class="sm:w-48 px-3.5 py-2.5 text-sm font-medium bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition"></select>
+
+          <select id="sort-select" class="sm:w-56 px-3.5 py-2.5 text-sm font-medium bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition">
+            <option value="snow-desc">Sort: Highest Snow Depth</option>
+            <option value="slopes-desc">Sort: Most Open Slopes</option>
+            <option value="status">Sort: Open Status First</option>
+            <option value="name-asc">Sort: Name (A–Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Results Count & Reset -->
+      <div class="flex items-center justify-between mb-4">
+        <p class="text-sm font-medium text-slate-600" id="results-count">Showing -- resorts</p>
+        <button id="reset-filters-btn" class="hidden text-xs font-semibold text-sky-600 hover:text-sky-800 transition">
+          Reset all filters
+        </button>
+      </div>
+
+      <!-- Resort Cards Grid -->
+      <div id="resorts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden bg-white border border-slate-200 rounded-2xl p-12 text-center shadow-sm">
+        <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
+          </svg>
+        </div>
+        <h3 class="text-base font-bold text-slate-900">No resorts match your filters</h3>
+        <p class="text-sm text-slate-500 mt-1">Try clearing your search or turning off "Verified Data Only".</p>
+        <button onclick="resetFilters()" class="mt-4 px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold rounded-xl transition">
+          Show All Resorts
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== RESORT PROFILE VIEW ==================== -->
+    <section id="profile-view" class="hidden view-transition">
+      <!-- Breadcrumb & Back Button -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <button id="back-to-dir-btn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-700 hover:text-sky-700 hover:border-sky-300 shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          Back to Directory
+        </button>
+        <nav class="text-xs sm:text-sm font-medium text-slate-500 flex flex-wrap items-center gap-1.5" id="profile-breadcrumb"></nav>
+      </div>
+
+      <!-- Profile Hero Header + Action Bar -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm mb-6 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-sky-100/70 via-sky-50/30 to-transparent rounded-bl-full pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col gap-6">
+          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span id="prof-region-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200"></span>
+                <span id="prof-prefecture" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200"></span>
+                <span id="prof-status-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold"></span>
+                <span id="prof-verified-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold"></span>
+              </div>
+              <h1 id="prof-name" class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight"></h1>
+              <p id="prof-area" class="text-sm sm:text-base text-slate-600 mt-1"></p>
+              <p id="prof-updated" class="text-xs text-slate-500 mt-2 font-medium"></p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 min-w-[140px]">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Coordinates</p>
+                <p id="prof-coords-hero" class="text-xs font-mono font-bold text-slate-800 mt-1"></p>
+              </div>
+              <div class="bg-sky-50 border border-sky-200 rounded-xl px-4 py-3 min-w-[120px]">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-sky-700">Live Temp</p>
+                <p id="prof-live-temp" class="text-lg font-extrabold text-sky-900 mt-0.5">--°C</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Snapshot Note Banner -->
+          <div id="prof-note-banner" class="hidden rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 text-sm text-amber-900 flex items-start gap-2.5">
+            <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 100 20 10 10 0 000-20z" />
+            </svg>
+            <p id="prof-note-text" class="font-medium"></p>
+          </div>
+
+          <!-- Prominent Action & Access Bar -->
+          <div class="pt-5 border-t border-slate-100 flex flex-wrap items-center gap-3">
+            <a id="prof-maps-dir-btn" href="#" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold shadow-sm transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+              </svg>
+              Open in Google Maps (Directions)
+            </a>
+
+            <a id="prof-website-btn" href="#" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-sm font-bold shadow-sm transition">
+              <svg class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+              Official Website
+            </a>
+
+            <a id="prof-maps-area-btn" href="#" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">
+              <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              View Area on Map
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Snow & Status Metrics Row -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <p class="text-xs font-semibold text-slate-500">Top / Snow Depth</p>
+          <p id="prof-summit-snow" class="text-2xl font-extrabold text-sky-700 mt-1">--</p>
+          <p id="prof-summit-sub" class="text-[11px] text-slate-400 mt-1">Official snow depth</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <p class="text-xs font-semibold text-slate-500">Base / Quality</p>
+          <p id="prof-base-snow" class="text-2xl font-extrabold text-slate-900 mt-1">--</p>
+          <p id="prof-base-sub" class="text-[11px] text-slate-400 mt-1">Lower station</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <p class="text-xs font-semibold text-slate-500">Open Slopes / Runs</p>
+          <p id="prof-open-slopes" class="text-2xl font-extrabold text-emerald-700 mt-1">--</p>
+          <p id="prof-slopes-sub" class="text-[11px] text-slate-400 mt-1">Verified open count</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <p class="text-xs font-semibold text-slate-500">Open Lifts</p>
+          <p id="prof-open-lifts" class="text-2xl font-extrabold text-slate-900 mt-1">--</p>
+          <p id="prof-lifts-sub" class="text-[11px] text-slate-400 mt-1">Operating lifts / gondolas</p>
+        </div>
+      </div>
+
+      <!-- LIVE 7-Day Snowfall & Weather Forecast (Open-Meteo API) -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm mb-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-lg font-bold text-slate-900">Live 7-Day Snowfall & Weather Forecast</h2>
+              <span id="live-forecast-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 text-sky-700 border border-sky-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse"></span>
+                Live Forecast · Open-Meteo
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">Real-time data fetched directly from Open-Meteo API using resort latitude & longitude (JST timezone).</p>
+          </div>
+          <div class="flex items-center gap-2 self-start sm:self-auto">
+            <span id="prof-7day-total" class="inline-flex items-center px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-50 text-sky-700 border border-sky-200"></span>
+            <button id="refresh-forecast-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+              <svg id="refresh-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              Refresh Live Forecast
+            </button>
+          </div>
+        </div>
+
+        <div id="forecast-loading" class="py-10 text-center">
+          <div class="inline-block w-7 h-7 border-3 border-sky-200 border-t-sky-600 rounded-full animate-spin mb-2"></div>
+          <p class="text-sm font-medium text-slate-600">Fetching live forecast from Open-Meteo API...</p>
+        </div>
+
+        <div id="forecast-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 p-4 text-sm text-rose-800">
+          <p class="font-semibold">Unable to reach Open-Meteo right now.</p>
+          <p class="text-xs mt-1 text-rose-700">You may be offline or rate-limited. Click "Refresh Live Forecast" to try again.</p>
+        </div>
+
+        <div id="forecast-content" class="hidden">
+          <div id="prof-forecast-cards" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 mb-6"></div>
+          <div class="w-full h-64 sm:h-72">
+            <canvas id="snowfallChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verified Courses / Lifts Details + Access & Location Card -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+          <h2 class="text-lg font-bold text-slate-900 mb-4">Reported Courses, Lifts & Zones</h2>
+          <div id="prof-details-body" class="space-y-4"></div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-6">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <svg class="w-5 h-5 text-sky-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              Access & Location
+            </h2>
+            <dl class="space-y-4 text-sm">
+              <div class="pb-3 border-b border-slate-100">
+                <dt class="text-xs font-semibold uppercase tracking-wider text-slate-400">Location</dt>
+                <dd id="prof-location-text" class="font-semibold text-slate-800 mt-1"></dd>
+              </div>
+              <div class="pb-3 border-b border-slate-100">
+                <dt class="text-xs font-semibold uppercase tracking-wider text-slate-400">Nearest Shinkansen / JR Station</dt>
+                <dd id="prof-station" class="font-medium text-slate-700 mt-1"></dd>
+              </div>
+              <div class="pb-3 border-b border-slate-100">
+                <dt class="text-xs font-semibold uppercase tracking-wider text-slate-400">Exact Coordinates</dt>
+                <dd id="prof-coords" class="font-mono text-xs text-slate-600 mt-1"></dd>
+              </div>
+              <div>
+                <dt class="text-xs font-semibold uppercase tracking-wider text-slate-400">Report Source</dt>
+                <dd id="prof-source" class="text-slate-600 mt-1 leading-relaxed break-all"></dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="space-y-2.5">
+            <a id="side-maps-dir-btn" href="#" target="_blank" rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold shadow-sm transition">
+              Get Google Maps Itinerary
+            </a>
+            <a id="side-website-btn" href="#" target="_blank" rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition">
+              Visit Official Website
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <p><strong class="text-slate-700">JAPOW Tracker</strong> — Tohoku, Niigata & Nagano Ski Report</p>
+      <p>SURF&amp;SNOW Live Snow Depth (積雪深) · Live 7-Day Forecast by Open-Meteo API</p>
+    </div>
+  </footer>
+
+  <script>
+    function mapsDirUrl(name, prefecture) {
+      return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(name + ' ' + prefecture + ' Japan')}`;
+    }
+    function mapsAreaUrl(lat, lon) {
+      return `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`;
+    }
+    function siteSearchUrl(name, prefecture) {
+      return `https://www.google.com/search?q=${encodeURIComponent(name + ' ' + prefecture + ' ski resort official site')}`;
+    }
+
+    const RESORTS = [
+      // NAGANO
+      {
+        id: 'able-hakuba-goryu', name: 'ABLE Hakuba Goryu', region: 'Nagano', prefecture: 'Nagano', area: 'Hakuba Valley',
+        lat: 36.6632, lon: 137.8339, verified: true, status: 'Open (Partial)', updated: 'Dec 23, 2026',
+        summitSnow: 65, baseSnow: 30, summitLabel: 'Alpsdaira Summit', baseLabel: 'Base',
+        openSlopes: 4, openLifts: 3,
+        liftsDetail: ['Gondola', 'Alpsdaira No.1', 'Toomi No.1'],
+        coursesDetail: ['Panorama', 'Grand Prix', 'Super', 'Toomi'],
+        note: 'Top-to-bottom skiing is not possible yet. Lower slopes still building base.',
+        station: 'Nagano Station (~55 mins by bus)', website: 'https://www.hakubaescal.com/',
+        source: 'SnowJapan Daily Report (Dec 23, 2026)'
+      },
+      {
+        id: 'hakuba-happo-one', name: 'Hakuba Happo-One', region: 'Nagano', prefecture: 'Nagano', area: 'Hakuba Valley',
+        lat: 36.6982, lon: 137.8322, verified: true, status: 'Open (Partial)', updated: 'Dec 23, 2026',
+        summitSnow: 65, baseSnow: 10, summitLabel: 'Kurobishi (Usagidaira 50 cm)', baseLabel: 'Base',
+        openSlopes: 3, openLifts: 7,
+        liftsDetail: ['7 lifts operating across upper zones'],
+        coursesDetail: ['Kurobishi', 'Usagidaira', 'Panorama'],
+        note: 'Usagidaira sits at 50 cm. Upper alpine zones open while lower mountain has 10 cm base.',
+        station: 'Nagano Station (~60 mins by bus)', website: 'https://www.happo-one.jp/',
+        source: 'SnowJapan Daily Report (Dec 23, 2026)'
+      },
+      {
+        id: 'tsugaike', name: 'Tsugaike Mountain Resort', region: 'Nagano', prefecture: 'Nagano', area: 'Otari Village, Hakuba Valley',
+        lat: 36.7575, lon: 137.8686, verified: true, status: 'Open (Partial)', updated: 'Dec 23, 2026',
+        summitSnow: 115, baseSnow: 12, summitLabel: 'Top (Tsuga-no-mori)', baseLabel: 'Base',
+        openSlopes: 2, openLifts: 3,
+        liftsDetail: ['Gondola', 'Han-no-ki High Speed Pair', 'Tsuga No.2 Pair'],
+        coursesDetail: ['Han-no-ki Upper', 'Tsuga-no-mori'],
+        note: 'Top-to-bottom skiing is not possible yet.',
+        station: 'Nagano Station (~75 mins by bus)', website: 'https://www.tsugaike.gr.jp/',
+        source: 'SnowJapan Daily Report (Dec 23, 2026)'
+      },
+      {
+        id: 'shiga-kogen', name: 'Shiga Kogen', region: 'Nagano', prefecture: 'Nagano', area: 'Joshinetsu Kogen National Park',
+        lat: 36.7336, lon: 138.5142, verified: true, status: 'Open (Limited)', updated: 'Dec 22, 2026',
+        summitSnow: 50, baseSnow: 20, summitLabel: 'Takamagahara Mammoth (50 cm)', baseLabel: 'Yokoteyama (20 cm)',
+        openSlopes: null, openLifts: 7,
+        liftsDetail: ['Yakebitaiyama (40 cm, 2 lifts)', 'Ichinose Family (30 cm, 1 lift)', 'Kumanoyu (30 cm, 1 lift)', 'Takamagahara Mammoth (50 cm, 1 lift)', 'Yokoteyama (20 cm, 2 lifts)'],
+        coursesDetail: ['Selected courses open across 5 connected areas'],
+        note: 'Selected upper lifts open across connected areas.',
+        station: 'Nagano Station (~70 mins by bus)', website: 'https://www.shigakogen-ski.or.jp/',
+        source: 'SnowJapan Daily Report (Dec 22, 2026)'
+      },
+      {
+        id: 'nozawa-onsen', name: 'Nozawa Onsen', region: 'Nagano', prefecture: 'Nagano', area: 'Northern Nagano',
+        lat: 36.9242, lon: 138.4508, verified: true, status: 'Slopes Closed (Sightseeing Gondola Only)', updated: 'Dec 22, 2026',
+        summitSnow: 20, baseSnow: null, summitLabel: 'Yamabiko (1,407m)', baseLabel: 'Base unconfirmed',
+        openSlopes: 0, openLifts: 0,
+        liftsDetail: ['Sightseeing Gondola Only (Skiing closed)'],
+        coursesDetail: ['All ski courses temporarily closed'],
+        note: 'Aims to re-open slopes on Dec 28, 2026 pending fresh snowfall.',
+        station: 'Iiyama Station (~25 mins by bus)', website: 'https://www.nozawaski.com/',
+        source: 'SnowJapan Daily Report (Dec 22, 2026)'
+      },
+      {
+        id: 'hakuba-cortina', name: 'Hakuba Cortina', region: 'Nagano', prefecture: 'Nagano', area: 'Otari Village, Hakuba Valley',
+        lat: 36.7745, lon: 137.8781, verified: true, status: 'Waiting for Snow / Standby', updated: 'Dec 23, 2026',
+        summitSnow: null, baseSnow: null, openSlopes: 0, openLifts: 0,
+        note: 'Prepared to open as soon as there is enough snow.',
+        station: 'Nagano Station (~90 mins by bus)', website: 'https://www.hakubacortina.jp/',
+        source: 'SnowJapan Daily Report (Dec 23, 2026)'
+      },
+      {
+        id: 'hakuba-iwatake', name: 'Hakuba Iwatake Snow Field', region: 'Nagano', prefecture: 'Nagano', area: 'Hakuba Valley',
+        lat: 36.7192, lon: 137.8548, verified: true, status: 'Waiting for Snow / Standby', updated: 'Dec 23, 2026',
+        summitSnow: null, baseSnow: null, openSlopes: 0, openLifts: 0,
+        note: 'Prepared to open as soon as there is enough snow.',
+        station: 'Nagano Station (~60 mins by bus)', website: 'https://iwatake-mountain-resort.com/',
+        source: 'SnowJapan Daily Report (Dec 23, 2026)'
+      },
+      {
+        id: 'hakuba-norikura', name: 'Hakuba Norikura Onsen', region: 'Nagano', prefecture: 'Nagano', area: 'Otari Village, Hakuba Valley',
+        lat: 36.7689, lon: 137.8768, verified: true, status: 'Waiting for Snow / Standby', updated: 'Dec 23, 2026',
+        summitSnow: null, baseSnow: null, openSlopes: 0, openLifts: 0,
+        note: 'Prepared to open as soon as there is enough snow.',
+        station: 'Nagano Station (~85 mins by bus)', website: 'https://www.hakunori.com/',
+        source: 'SnowJapan Daily Report (Dec 23, 2026)'
+      },
+      {
+        id: 'jigatake', name: 'Jigatake Ski Area', region: 'Nagano', prefecture: 'Nagano', area: 'Omachi City, Hakuba Valley',
+        lat: 36.5612, lon: 137.8105, verified: true, status: 'Waiting for Snow / Standby', updated: 'Dec 23, 2026',
+        summitSnow: null, baseSnow: null, openSlopes: 0, openLifts: 0,
+        note: 'Prepared to open as soon as there is enough snow.',
+        station: 'Shinano-Omachi Station (~15 mins by bus)', website: 'https://www.jiigatake.com/',
+        source: 'SnowJapan Daily Report (Dec 23, 2026)'
+      },
+      {
+        id: 'kashimayari', name: 'Kashimayari Ski Resort', region: 'Nagano', prefecture: 'Nagano', area: 'Omachi City, Hakuba Valley',
+        lat: 36.5979, lon: 137.8266, verified: true, status: 'Waiting for Snow / Standby', updated: 'Dec 23, 2026',
+        summitSnow: null, baseSnow: null, openSlopes: 0, openLifts: 0,
+        note: 'Prepared to open as soon as there is enough snow.',
+        station: 'Shinano-Omachi Station (~20 mins by bus)', website: 'https://www.kashimayari.net/',
+        source: 'SnowJapan Daily Report (Dec 23, 2026)'
+      },
+
+      // NIIGATA
+      {
+        id: 'kagura', name: 'Kagura Ski Resort', region: 'Niigata', prefecture: 'Niigata', area: 'Yuzawa, Southern Niigata',
+        lat: 36.8482, lon: 138.7865, verified: true, status: 'Open (Limited)', updated: 'Dec 23, 2026',
+        summitSnow: 40, baseSnow: 20, summitLabel: 'Top (Kagura)', baseLabel: 'Base',
+        openSlopes: 1, openLifts: 2,
+        liftsDetail: ['Mitsumata Ropeway', 'Kagura Quad Lift'],
+        coursesDetail: ['1 main run open (1,500 m)'],
+        note: 'Open via Mitsumata Ropeway and Kagura quad lift.',
+        station: 'Echigo-Yuzawa Station (~25 mins by bus)', website: 'https://www.princehotels.co.jp/ski/kagura/',
+        source: 'SnowJapan Daily Report (Dec 23, 2026)'
+      },
+      {
+        id: 'gala-yuzawa', name: 'GALA Yuzawa', region: 'Niigata', prefecture: 'Niigata', area: 'Echigo-Yuzawa',
+        lat: 36.9499, lon: 138.7988, verified: true, status: 'Slopes Delayed (Sightseeing Only)', updated: 'Dec 23, 2026',
+        summitSnow: null, baseSnow: null, openSlopes: 0, openLifts: 0,
+        note: 'Ski slopes delayed; sightseeing gondola operations only.',
+        station: 'GALA Yuzawa Station (Direct Shinkansen)', website: 'https://gala.co.jp/',
+        source: 'SnowJapan Daily Report (Dec 23, 2026)'
+      },
+      {
+        id: 'ishiuchi-maruyama', name: 'Ishiuchi Maruyama', region: 'Niigata', prefecture: 'Niigata', area: 'Minamiuonuma City',
+        lat: 36.9958, lon: 138.8105, verified: true, status: 'Slopes Delayed (Sightseeing Only)', updated: 'Dec 23, 2026',
+        summitSnow: null, baseSnow: null, openSlopes: 0, openLifts: 0,
+        note: 'Ski slopes delayed; sightseeing access only.',
+        station: 'Echigo-Yuzawa Station (~10 mins shuttle)', website: 'https://ishiuchi.or.jp/',
+        source: 'SnowJapan Daily Report (Dec 23, 2026)'
+      },
+      {
+        id: 'yuzawa-kogen', name: 'Yuzawa Kogen Ski Resort', region: 'Niigata', prefecture: 'Niigata', area: 'Echigo-Yuzawa',
+        lat: 36.9351, lon: 138.8035, verified: true, status: 'Slopes Delayed (Sightseeing Only)', updated: 'Dec 23, 2026',
+        summitSnow: null, baseSnow: null, openSlopes: 0, openLifts: 0,
+        note: 'Ski slopes delayed; sightseeing ropeway only.',
+        station: 'Echigo-Yuzawa Station (~10 mins walk)', website: 'https://www.yuzawakogen.com/',
+        source: 'SnowJapan Daily Report (Dec 23, 2026)'
+      },
+      {
+        id: 'naeba', name: 'Naeba Ski Resort', region: 'Niigata', prefecture: 'Niigata', area: 'Yuzawa, Southern Niigata',
+        lat: 36.7918, lon: 138.7782, verified: true, status: 'Slopes Delayed (Sightseeing Only)', updated: 'Dec 23, 2026',
+        summitSnow: null, baseSnow: null, openSlopes: 0, openLifts: 0,
+        note: 'Ski slopes delayed; sightseeing only pending fresh snow.',
+        station: 'Echigo-Yuzawa Station (~40 mins by bus)', website: 'https://www.princehotels.co.jp/ski/naeba/',
+        source: 'SnowJapan Daily Report (Dec 23, 2026)'
+      },
+
+      // TOHOKU
+      {
+        id: 'zao-onsen', name: 'Zao Onsen Ski Resort', region: 'Tohoku', prefecture: 'Yamagata', area: 'Mt. Zao, Yamagata City',
+        lat: 38.1704, lon: 140.3982, verified: true, status: 'Pre-season / Waiting for Snow', updated: 'Dec 23, 2026',
+        summitSnow: null, baseSnow: 95, summitLabel: 'Cumulative season base snowfall', baseLabel: 'Cumulative Base Snowfall',
+        openSlopes: 0, openLifts: 0,
+        note: 'Cumulative base snowfall of 95 cm recorded this season.',
+        station: 'Yamagata Station (~40 mins by bus)', website: 'https://www.zao-ski.or.jp/',
+        source: 'SnowJapan Daily Report (Dec 23, 2026)'
+      },
+
+      // ADDITIONAL RESORTS (PENDING / ENRICHED BY SURF&SNOW)
+      { id: 'hakkoda', name: 'Hakkoda Ski Area', region: 'Tohoku', prefecture: 'Aomori', area: 'Hakkoda Mountains', lat: 40.6691, lon: 140.8495, station: 'Shin-Aomori Station (~60 mins by bus)', website: 'https://www.hakkoda-ropeway.jp/' },
+      { id: 'aomori-spring', name: 'Aomori Spring Ski Resort', region: 'Tohoku', prefecture: 'Aomori', area: 'Mt. Iwaki, Ajigasawa', lat: 40.6928, lon: 140.2588, station: 'Shin-Aomori Station (~75 mins shuttle)', website: 'https://aomorispring.com/' },
+      { id: 'owani-onsen', name: 'Owani Onsen Ski Resort', region: 'Tohoku', prefecture: 'Aomori', area: 'Minamitsugaru District', lat: 40.5067, lon: 140.5762, station: 'Owani-Onsen Station (~10 mins)', website: siteSearchUrl('Owani Onsen Ski Resort', 'Aomori') },
+      { id: 'appi-kogen', name: 'Appi Kogen Ski Resort', region: 'Tohoku', prefecture: 'Iwate', area: 'Hachimantai, Iwate', lat: 40.0028, lon: 140.9698, station: 'Morioka Station (~50 mins by bus)', website: 'https://www.appi.co.jp/' },
+      { id: 'geto-kogen', name: 'Geto Kogen Ski Resort', region: 'Tohoku', prefecture: 'Iwate', area: 'Kitakami, Iwate', lat: 39.2127, lon: 140.8926, station: 'Kitakami Station (~50 mins free shuttle)', website: 'https://www.getokogen.com/' },
+      { id: 'shizukuishi', name: 'Shizukuishi Ski Resort', region: 'Tohoku', prefecture: 'Iwate', area: 'Shizukuishi Town', lat: 39.7712, lon: 140.9612, station: 'Morioka Station (~45 mins by bus)', website: 'https://www.princehotels.co.jp/ski/shizukuishi/' },
+      { id: 'hachimantai-resort', name: 'Hachimantai Resort', region: 'Tohoku', prefecture: 'Iwate', area: 'Panorama & Shimokura', lat: 39.9142, lon: 140.9554, station: 'Morioka Station (~70 mins by bus)', website: 'https://www.hachimantai.co.jp/' },
+      { id: 'tazawako', name: 'Tazawako Ski Resort', region: 'Tohoku', prefecture: 'Akita', area: 'Lake Tazawa, Semboku', lat: 39.7544, lon: 140.7208, station: 'Tazawako Station (~30 mins by bus)', website: 'https://www.tazawako-ski.com/' },
+      { id: 'ani', name: 'Ani Ski Resort', region: 'Tohoku', prefecture: 'Akita', area: 'Mt. Moriyoshi, Kitaakita', lat: 39.9698, lon: 140.5318, station: 'Aniai Station (~20 mins by taxi)', website: siteSearchUrl('Ani Ski Resort', 'Akita') },
+      { id: 'tengendai-kogen', name: 'Tengendai Kogen', region: 'Tohoku', prefecture: 'Yamagata', area: 'Yonezawa City', lat: 37.7667, lon: 140.1511, station: 'Yonezawa Station (~45 mins by bus)', website: 'https://www.tengendai.jp/' },
+      { id: 'gassan', name: 'Gassan Ski Resort', region: 'Tohoku', prefecture: 'Yamagata', area: 'Mt. Gassan, Nishikawa', lat: 38.5008, lon: 140.0086, station: 'Yamagata Station (~90 mins by bus)', website: 'https://gassanskiresort.com/' },
+      { id: 'spring-valley-sendai', name: 'Spring Valley Sendai Izumi', region: 'Tohoku', prefecture: 'Miyagi', area: 'Izumi-ku, Sendai', lat: 38.4042, lon: 140.7082, station: 'Sendai Station (~45 mins)', website: 'https://www.springvalley.co.jp/' },
+      { id: 'miyagi-zao-eboshi', name: 'Miyagi Zao Eboshi', region: 'Tohoku', prefecture: 'Miyagi', area: 'Zao Town, Miyagi', lat: 38.1369, lon: 140.4858, station: 'Shiroishi-Zao Station (~45 mins)', website: 'https://www.eboshi.co.jp/' },
+      { id: 'nekoma-mountain', name: 'Hoshino Resorts Nekoma Mountain', region: 'Tohoku', prefecture: 'Fukushima', area: 'Mt. Bandai / Urabandai', lat: 37.5882, lon: 140.0285, station: 'Inawashiro / Aizuwakamatsu (~45 mins)', website: 'https://www.nekoma.co.jp/' },
+      { id: 'grandeco', name: 'Grandeco Snow Resort', region: 'Tohoku', prefecture: 'Fukushima', area: 'Urabandai Highlands', lat: 37.6742, lon: 140.1304, station: 'Inawashiro Station (~50 mins by bus)', website: 'https://www.grandeco.com/' },
+      { id: 'inawashiro', name: 'Inawashiro Ski Resort', region: 'Tohoku', prefecture: 'Fukushima', area: 'Inawashiro Town', lat: 37.5718, lon: 140.1197, station: 'Inawashiro Station (~15 mins shuttle)', website: 'https://www.inawashiro-ski.com/' },
+      { id: 'aizu-takatsue', name: 'Aizu Kogen Takatsue', region: 'Tohoku', prefecture: 'Fukushima', area: 'Minamiaizu Town', lat: 37.0942, lon: 139.6194, station: 'Aizukogen-Ozeguchi (~30 mins)', website: 'https://takatsue.jp/' },
+      { id: 'myoko-akakura-kanko', name: 'Myoko Akakura Kanko', region: 'Niigata', prefecture: 'Niigata', area: 'Myoko City', lat: 36.8902, lon: 138.1795, station: 'Myoko-Kogen Station (~10 mins)', website: 'https://akr-ski.com/' },
+      { id: 'myoko-suginohara', name: 'Myoko Suginohara', region: 'Niigata', prefecture: 'Niigata', area: 'Myoko City', lat: 36.8576, lon: 138.1652, station: 'Myoko-Kogen Station (~15 mins)', website: 'https://www.princehotels.co.jp/ski/myoko/' },
+      { id: 'lotte-arai', name: 'Lotte Arai Resort', region: 'Niigata', prefecture: 'Niigata', area: 'Myoko / Joetsu', lat: 36.9955, lon: 138.1731, station: 'Joetsu-Myoko Station (~30 mins shuttle)', website: 'https://www.lottehotel.com/arai-resort/' },
+      { id: 'maiko', name: 'Maiko Snow Resort', region: 'Niigata', prefecture: 'Niigata', area: 'Minamiuonuma City', lat: 36.9892, lon: 138.8421, station: 'Echigo-Yuzawa (~20 mins free shuttle)', website: 'https://www.maiko-resort.com/' },
+      { id: 'iwappara', name: 'Iwappara Ski Resort', region: 'Niigata', prefecture: 'Niigata', area: 'Yuzawa Town', lat: 36.9219, lon: 138.8286, station: 'Echigo-Yuzawa (~10 mins shuttle)', website: 'https://www.iwappara.com/' },
+      { id: 'charmant-hiuchi', name: 'Charmant Hiuchi', region: 'Niigata', prefecture: 'Niigata', area: 'Itoigawa City', lat: 36.9688, lon: 138.0185, station: 'Nou Station (~30 mins by bus)', website: 'https://charmant-hiuchi.jp/' },
+      { id: 'seki-onsen', name: 'Seki Onsen', region: 'Niigata', prefecture: 'Niigata', area: 'Myoko City', lat: 36.9195, lon: 138.1741, station: 'Myoko-Kogen Station (~15 mins)', website: 'https://www.sekionsen.com/' },
+      { id: 'madarao', name: 'Madarao Mountain Resort', region: 'Nagano', prefecture: 'Nagano', area: 'Iiyama City, Shinetsu', lat: 36.8469, lon: 138.2825, station: 'Iiyama Station (~30 mins by bus)', website: 'https://www.madarao.jp/' },
+      { id: 'tangram', name: 'Tangram Ski Circus', region: 'Nagano', prefecture: 'Nagano', area: 'Shinano Town', lat: 36.8355, lon: 138.2682, station: 'Kurohime Station (~20 mins by bus)', website: 'https://www.tangram.jp/' },
+      { id: 'ryuoo', name: 'Ryuoo Ski Park', region: 'Nagano', prefecture: 'Nagano', area: 'Yamanouchi Town', lat: 36.7749, lon: 138.4586, station: 'Yudanaka Station (~30 mins shuttle)', website: 'https://www.ryuoo.com/' },
+      { id: 'karuizawa-prince', name: 'Karuizawa Prince Hotel Ski Resort', region: 'Nagano', prefecture: 'Nagano', area: 'Karuizawa Town', lat: 36.3375, lon: 138.6416, station: 'Karuizawa Station (~10 mins)', website: 'https://www.princehotels.co.jp/ski/karuizawa/' },
+      { id: 'sugadaira-kogen', name: 'Sugadaira Kogen', region: 'Nagano', prefecture: 'Nagano', area: 'Ueda City', lat: 36.5297, lon: 138.3347, station: 'Ueda Station (~55 mins by bus)', website: 'https://sugadaira-snowresort.com/' },
+      { id: 'norikura-kogen', name: 'Norikura Kogen (Mt. Norikura)', region: 'Nagano', prefecture: 'Nagano', area: 'Matsumoto City', lat: 36.1205, lon: 137.6248, station: 'Shin-Shimashima (~50 mins)', website: 'https://www.norikura.co.jp/' },
+      { id: 'kijimadaira', name: 'Mt. Kosha / Kijimadaira', region: 'Nagano', prefecture: 'Nagano', area: 'Kijimadaira Village', lat: 36.8351, lon: 138.4148, station: 'Iiyama Station (~20 mins shuttle)', website: siteSearchUrl('Kijimadaira Ski Resort', 'Nagano') },
+    ].map(r => r.verified ? r : ({
+      ...r,
+      verified: false,
+      status: 'Pending / Check Official Site',
+      updated: 'Live forecast available via Open-Meteo',
+      summitSnow: null,
+      baseSnow: null,
+      openSlopes: null,
+      openLifts: null,
+      note: 'Snow depth and live slope count are not yet loaded. Use the live Open-Meteo forecast below and check the official website.',
+      source: 'Pending live SURF&SNOW feed'
+    }));
+
+    const REGIONS = ['All Regions', 'Tohoku', 'Niigata', 'Nagano'];
+
+    let state = {
+      selectedRegion: 'All Regions',
+      selectedPrefecture: 'All Prefectures',
+      verifiedOnly: false,
+      searchQuery: '',
+      sortBy: 'snow-desc',
+      activeResortId: null,
+    };
+
+    let forecastChartInstance = null;
+
+    function getStatusBadgeStyle(status) {
+      if (status && status.startsWith('Open')) return { cls: 'bg-emerald-50 text-emerald-700 border-emerald-200', dot: 'bg-emerald-500' };
+      if (status && (status.includes('Delayed') || status.includes('Closed'))) return { cls: 'bg-rose-50 text-rose-700 border-rose-200', dot: 'bg-rose-500' };
+      if (status && (status.includes('Waiting') || status.includes('Pre-season'))) return { cls: 'bg-amber-50 text-amber-700 border-amber-200', dot: 'bg-amber-500' };
+      return { cls: 'bg-slate-100 text-slate-600 border-slate-200', dot: 'bg-slate-400' };
+    }
+
+    function wmoToIcon(code, snowSum) {
+      if (snowSum >= 10 || [75, 86].includes(code)) {
+        return `<svg class="w-7 h-7 text-sky-600 mx-auto" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 14h11a4 4 0 00.5-7.97A5.5 5.5 0 007.3 5.2 3.5 3.5 0 006.5 14z"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 17v1m4-1v2m4-2v1m-6 2.5h.01M14 20.5h.01"/></svg>`;
+      }
+      if (snowSum > 0 || [71, 73, 77, 85].includes(code)) {
+        return `<svg class="w-7 h-7 text-sky-500 mx-auto" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 14h11a4 4 0 00.5-7.97A5.5 5.5 0 007.3 5.2 3.5 3.5 0 006.5 14z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.5h.01M12 19h.01M15 17.5h.01"/></svg>`;
+      }
+      if ([1, 2, 3, 45, 48].includes(code)) {
+        return `<svg class="w-7 h-7 text-slate-400 mx-auto" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 16h11a4 4 0 00.5-7.97A5.5 5.5 0 007.3 7.2 3.5 3.5 0 006.5 16z"/></svg>`;
+      }
+      return `<svg class="w-7 h-7 text-amber-400 mx-auto" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2.5v2M12 19.5v2M4.5 12h-2M21.5 12h-2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></svg>`;
+    }
+
+    function getAvailablePrefectures() {
+      const pool = state.selectedRegion === 'All Regions'
+        ? RESORTS
+        : RESORTS.filter(r => r.region === state.selectedRegion);
+      return ['All Prefectures', ...new Set(pool.map(r => r.prefecture))];
+    }
+
+    function renderRegionTabs() {
+      const container = document.getElementById('region-tabs');
+      container.innerHTML = REGIONS.map(reg => {
+        const active = state.selectedRegion === reg;
+        return `<button data-region="${reg}" class="region-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition ${active ? 'bg-white text-sky-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'}">${reg}</button>`;
+      }).join('');
+
+      document.querySelectorAll('.region-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedRegion = btn.dataset.region;
+          state.selectedPrefecture = 'All Prefectures';
+          renderRegionTabs();
+          renderPrefectureControls();
+          renderDirectory();
+        });
+      });
+    }
+
+    function renderPrefectureControls() {
+      const prefs = getAvailablePrefectures();
+      document.getElementById('prefecture-pills').innerHTML = prefs.map(pref => {
+        const active = state.selectedPrefecture === pref;
+        return `<button data-pref="${pref}" class="pref-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition ${active ? 'bg-sky-600 text-white border-sky-600 shadow-sm' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-sky-300 hover:text-sky-700'}">${pref}</button>`;
+      }).join('');
+
+      document.getElementById('prefecture-select').innerHTML = prefs.map(pref =>
+        `<option value="${pref}" ${state.selectedPrefecture === pref ? 'selected' : ''}>${pref}</option>`
+      ).join('');
+
+      document.querySelectorAll('.pref-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedPrefecture = btn.dataset.pref;
+          renderPrefectureControls();
+          renderDirectory();
+        });
+      });
+    }
+
+    function getFilteredResorts() {
+      const q = state.searchQuery.trim().toLowerCase();
+      let list = RESORTS.filter(r => {
+        const matchReg = state.selectedRegion === 'All Regions' || r.region === state.selectedRegion;
+        const matchPref = state.selectedPrefecture === 'All Prefectures' || r.prefecture === state.selectedPrefecture;
+        const matchVerified = !state.verifiedOnly || r.verified;
+        const matchQuery = !q || r.name.toLowerCase().includes(q) || r.prefecture.toLowerCase().includes(q) || r.area.toLowerCase().includes(q) || r.region.toLowerCase().includes(q);
+        return matchReg && matchPref && matchVerified && matchQuery;
+      });
+
+      const statusRank = (s) => !s ? 4 : s.startsWith('Open') ? 0 : s.includes('Waiting') ? 1 : s.includes('Pre-season') ? 2 : s.includes('Delayed') || s.includes('Closed') ? 3 : 4;
+
+      switch (state.sortBy) {
+        case 'snow-desc':
+          list.sort((a, b) => (b.summitSnow ?? b.baseSnow ?? -1) - (a.summitSnow ?? a.baseSnow ?? -1) || statusRank(a.status) - statusRank(b.status));
+          break;
+        case 'slopes-desc':
+          list.sort((a, b) => (b.openSlopes ?? -1) - (a.openSlopes ?? -1) || (b.openLifts ?? -1) - (a.openLifts ?? -1));
+          break;
+        case 'status':
+          list.sort((a, b) => statusRank(a.status) - statusRank(b.status) || a.name.localeCompare(b.name));
+          break;
+        case 'name-asc':
+          list.sort((a, b) => a.name.localeCompare(b.name));
+          break;
+      }
+      return list;
+    }
+
+    function updateSummaryStats(list) {
+      const verifiedOpenCount = list.filter(r => r.status && r.status.startsWith('Open')).length;
+      const topSnow = Math.max(0, ...list.map(r => r.summitSnow ?? r.baseSnow ?? 0));
+      document.getElementById('stat-total-resorts').textContent = list.length;
+      document.getElementById('stat-verified-open').textContent = verifiedOpenCount;
+      document.getElementById('stat-top-snow').textContent = topSnow > 0 ? `${topSnow} cm` : '--';
+    }
+
+    function renderDirectory() {
+      const filtered = getFilteredResorts();
+      updateSummaryStats(filtered);
+
+      const grid = document.getElementById('resorts-grid');
+      const empty = document.getElementById('empty-state');
+      document.getElementById('results-count').textContent = `Showing ${filtered.length} of ${RESORTS.length} resorts`;
+
+      const isFiltered = state.selectedRegion !== 'All Regions' || state.selectedPrefecture !== 'All Prefectures' || state.verifiedOnly || state.searchQuery.trim() !== '';
+      document.getElementById('reset-filters-btn').classList.toggle('hidden', !isFiltered);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(r => {
+        const badge = getStatusBadgeStyle(r.status);
+        const snowDisplay = r.summitSnow != null
+          ? `${r.summitSnow} <span class="text-sm font-semibold text-slate-500">cm</span>`
+          : (r.baseSnow != null ? `${r.baseSnow} <span class="text-sm font-semibold text-slate-500">cm*</span>` : `<span class="text-sm font-semibold text-slate-400">Pending</span>`);
+        const subRight = r.verified
+          ? (r.baseSnow != null ? `Base: <strong class="text-slate-700">${r.baseSnow} cm</strong>` : `Base: Unconfirmed`)
+          : `Check Official Site`;
+
+        return `
+          <article
+            onclick="openResortProfile('${r.id}')"
+            class="group bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-sky-300 transition-all cursor-pointer flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">${r.prefecture}</span>
+                  ${r.verified ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-200">Verified</span>` : ''}
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badge.cls}">
+                  <span class="w-1.5 h-1.5 rounded-full ${badge.dot}"></span>
+                  ${(r.status || 'Pending').split(' (')[0]}
+                </span>
+              </div>
+
+              <h2 class="text-lg font-bold text-slate-900 group-hover:text-sky-700 transition-colors leading-snug">${r.name}</h2>
+              <p class="text-xs text-slate-500 mt-0.5">${r.area}</p>
+
+              <div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+                <div>
+                  <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">${r.summitSnow != null ? 'Snow Depth' : (r.baseSnow != null ? 'Season Base' : 'Snow Depth')}</p>
+                  <p class="text-2xl font-extrabold text-sky-700 leading-tight mt-0.5">${snowDisplay}</p>
+                </div>
+                <div class="text-right text-[11px] text-slate-500">
+                  <p>${subRight}</p>
+                  ${r.openLifts != null ? `<p class="mt-1">Lifts: <strong class="text-slate-700">${r.openLifts} open</strong></p>` : `<p class="mt-1 text-sky-600 font-semibold">Live Forecast →</p>`}
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-[11px] font-medium text-slate-500">${r.updated}</span>
+              <span class="inline-flex items-center gap-1 text-xs font-bold text-sky-600 group-hover:translate-x-0.5 transition-transform">
+                Profile & Live Forecast
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function resetFilters() {
+      state.selectedRegion = 'All Regions';
+      state.selectedPrefecture = 'All Prefectures';
+      state.verifiedOnly = false;
+      state.searchQuery = '';
+      state.sortBy = 'snow-desc';
+      document.getElementById('search-input').value = '';
+      document.getElementById('verified-only-toggle').checked = false;
+      document.getElementById('sort-select').value = 'snow-desc';
+      renderRegionTabs();
+      renderPrefectureControls();
+      renderDirectory();
+    }
+
+    async function fetchLiveForecast(resort) {
+      const loadingEl = document.getElementById('forecast-loading');
+      const errorEl = document.getElementById('forecast-error');
+      const contentEl = document.getElementById('forecast-content');
+      const totalBadge = document.getElementById('prof-7day-total');
+      const liveTempEl = document.getElementById('prof-live-temp');
+      const refreshIcon = document.getElementById('refresh-icon');
+
+      loadingEl.classList.remove('hidden');
+      errorEl.classList.add('hidden');
+      contentEl.classList.add('hidden');
+      refreshIcon.classList.add('animate-spin');
+      totalBadge.textContent = '';
+
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${resort.lat}&longitude=${resort.lon}&daily=snowfall_sum,temperature_2m_max,temperature_2m_min,precipitation_sum,weather_code&current=temperature_2m,snow_depth,weather_code&timezone=Asia%2FTokyo&forecast_days=7`;
+
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        if (data.current && typeof data.current.temperature_2m === 'number') {
+          liveTempEl.textContent = `${Math.round(data.current.temperature_2m)}°C`;
+        } else {
+          liveTempEl.textContent = 'N/A';
+        }
+
+        const daily = data.daily;
+        const labels = daily.time.map(t => {
+          const d = new Date(t + 'T00:00:00');
+          return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+        });
+        const snowData = daily.snowfall_sum.map(v => Math.round((v || 0) * 10) / 10);
+        const total7d = Math.round(snowData.reduce((a, b) => a + b, 0) * 10) / 10;
+        totalBadge.textContent = `+${total7d} cm / 7 days`;
+
+        document.getElementById('prof-forecast-cards').innerHTML = daily.time.map((t, i) => {
+          const dayShort = new Date(t + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'short' });
+          const snow = snowData[i];
+          const high = Math.round(daily.temperature_2m_max[i]);
+          const low = Math.round(daily.temperature_2m_min[i]);
+          const code = daily.weather_code[i];
+          return `
+            <div class="rounded-xl p-3 text-center border ${snow > 0 ? 'bg-sky-50/70 border-sky-200' : 'bg-slate-50 border-slate-200'}">
+              <p class="text-xs font-bold text-slate-800">${dayShort}</p>
+              <div class="my-2">${wmoToIcon(code, snow)}</div>
+              <p class="text-sm font-extrabold ${snow > 0 ? 'text-sky-700' : 'text-slate-400'}">${snow > 0 ? `+${snow} cm` : '0 cm'}</p>
+              <p class="text-[11px] font-medium text-slate-500 mt-1">${high}° / ${low}°C</p>
+            </div>
+          `;
+        }).join('');
+
+        const ctx = document.getElementById('snowfallChart').getContext('2d');
+        if (forecastChartInstance) forecastChartInstance.destroy();
+        forecastChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: labels,
+            datasets: [{
+              label: 'Forecast Snowfall (cm)',
+              data: snowData,
+              backgroundColor: snowData.map((_, i) => i < 3 ? '#0284C7' : '#7DD3FC'),
+              borderRadius: 8,
+              borderSkipped: false,
+              barPercentage: 0.6,
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: '#0F172A',
+                padding: 10,
+                cornerRadius: 8,
+                callbacks: {
+                  label: (c) => ` Snowfall: ${c.raw} cm  (${Math.round(daily.temperature_2m_max[c.dataIndex])}° / ${Math.round(daily.temperature_2m_min[c.dataIndex])}°C)`
+                }
+              }
+            },
+            scales: {
+              y: { beginAtZero: true, grid: { color: '#E2E8F0' }, ticks: { color: '#64748B', callback: v => `${v} cm` } },
+              x: { grid: { display: false }, ticks: { color: '#334155', font: { size: 11, weight: '600' } } }
+            }
+          }
+        });
+
+        loadingEl.classList.add('hidden');
+        contentEl.classList.remove('hidden');
+      } catch (err) {
+        loadingEl.classList.add('hidden');
+        errorEl.classList.remove('hidden');
+        liveTempEl.textContent = '--°C';
+      } finally {
+        refreshIcon.classList.remove('animate-spin');
+      }
+    }
+
+    function openResortProfile(resortId) {
+      const resort = RESORTS.find(r => r.id === resortId);
+      if (!resort) return;
+      state.activeResortId = resortId;
+
+      document.getElementById('profile-breadcrumb').innerHTML = `
+        <button onclick="showDirectoryView()" class="hover:text-sky-700 transition">Directory</button>
+        <span>/</span><span>${resort.region}</span><span>/</span><span>${resort.prefecture}</span><span>/</span>
+        <span class="text-slate-900 font-semibold">${resort.name}</span>
+      `;
+
+      document.getElementById('prof-region-badge').textContent = resort.region;
+      document.getElementById('prof-prefecture').textContent = resort.prefecture;
+      document.getElementById('prof-name').textContent = resort.name;
+      document.getElementById('prof-area').textContent = resort.area;
+      document.getElementById('prof-updated').textContent = `Updated: ${resort.updated}`;
+      document.getElementById('prof-coords-hero').textContent = `${resort.lat.toFixed(4)}° N, ${resort.lon.toFixed(4)}° E`;
+
+      const statusStyle = getStatusBadgeStyle(resort.status);
+      const statusBadge = document.getElementById('prof-status-badge');
+      statusBadge.textContent = resort.status;
+      statusBadge.className = `px-2.5 py-1 rounded-full text-xs font-semibold border ${statusStyle.cls}`;
+
+      const verifiedBadge = document.getElementById('prof-verified-badge');
+      if (resort.verified) {
+        verifiedBadge.textContent = resort.source && resort.source.includes('SURF&SNOW') ? 'Live SURF&SNOW Data' : 'Verified Snapshot';
+        verifiedBadge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+      } else {
+        verifiedBadge.textContent = 'Pending / Check Official Site';
+        verifiedBadge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200';
+      }
+
+      const noteBanner = document.getElementById('prof-note-banner');
+      if (resort.note) {
+        noteBanner.classList.remove('hidden');
+        document.getElementById('prof-note-text').textContent = resort.note;
+      } else {
+        noteBanner.classList.add('hidden');
+      }
+
+      const dirLink = mapsDirUrl(resort.name, resort.prefecture);
+      const areaLink = mapsAreaUrl(resort.lat, resort.lon);
+      document.getElementById('prof-maps-dir-btn').href = dirLink;
+      document.getElementById('side-maps-dir-btn').href = dirLink;
+      document.getElementById('prof-maps-area-btn').href = areaLink;
+      document.getElementById('prof-website-btn').href = resort.website;
+      document.getElementById('side-website-btn').href = resort.website;
+
+      document.getElementById('prof-summit-snow').textContent = resort.summitSnow != null ? `${resort.summitSnow} cm` : 'Pending';
+      document.getElementById('prof-summit-sub').textContent = resort.summitLabel || 'Check official website';
+      document.getElementById('prof-base-snow').textContent = resort.baseSnow != null ? `${resort.baseSnow} cm` : (resort.verified ? 'Unconfirmed' : 'Pending');
+      document.getElementById('prof-base-sub').textContent = resort.baseLabel || 'Lower station';
+      document.getElementById('prof-open-slopes').textContent = resort.openSlopes != null ? `${resort.openSlopes} open` : 'Check Site';
+      document.getElementById('prof-open-lifts').textContent = resort.openLifts != null ? `${resort.openLifts} open` : 'Check Site';
+
+      const detailsBody = document.getElementById('prof-details-body');
+      let detailsHtml = '';
+      if (resort.liftsDetail && resort.liftsDetail.length) {
+        detailsHtml += `<div><h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Open Lifts / Areas</h3><div class="flex flex-wrap gap-2">${resort.liftsDetail.map(l => `<span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200">${l}</span>`).join('')}</div></div>`;
+      }
+      if (resort.coursesDetail && resort.coursesDetail.length) {
+        detailsHtml += `<div class="mt-4"><h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Open Courses / Runs</h3><div class="flex flex-wrap gap-2">${resort.coursesDetail.map(c => `<span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">${c}</span>`).join('')}</div></div>`;
+      }
+      if (!detailsHtml) {
+        detailsHtml = `<div class="rounded-xl bg-slate-50 border border-slate-200 p-5 text-sm text-slate-600"><p class="font-semibold text-slate-800">Detailed live lift & course breakdown not available in the current feed.</p><p class="mt-1">Please check the <a href="${resort.website}" target="_blank" rel="noopener noreferrer" class="text-sky-600 font-semibold underline">official page</a> for today’s operating lifts and open runs.</p></div>`;
+      }
+      detailsBody.innerHTML = detailsHtml;
+
+      document.getElementById('prof-location-text').textContent = `${resort.area} (${resort.prefecture}, ${resort.region})`;
+      document.getElementById('prof-station').textContent = resort.station;
+      document.getElementById('prof-coords').textContent = `${resort.lat.toFixed(4)}° N, ${resort.lon.toFixed(4)}° E`;
+      document.getElementById('prof-source').textContent = resort.source;
+
+      document.getElementById('directory-view').classList.add('hidden');
+      document.getElementById('profile-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      fetchLiveForecast(resort);
+    }
+
+    function showDirectoryView() {
+      state.activeResortId = null;
+      document.getElementById('profile-view').classList.add('hidden');
+      document.getElementById('directory-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== SURF&SNOW LIVE JSON LOADER ====================
+    const PREF_JA_TO_EN = {
       '青森県': 'Aomori',
       '岩手県': 'Iwate',
       '秋田県': 'Akita',
@@ -75,7 +1060,8 @@ const PREF_JA_TO_EN = {
         const payload = await res.json();
         if (!Array.isArray(payload.resorts) || payload.resorts.length === 0) return;
 
-        const updatedLabel = `SURF&SNOW (${formatUpdatedDate(payload.updated_at)})`;
+        const dateStr = formatUpdatedDate(payload.updated_at);
+        const updatedLabel = `SURF&SNOW (${dateStr})`;
 
         payload.resorts.forEach(item => {
           const prefEn = PREF_JA_TO_EN[item.prefecture_ja] || item.region;
@@ -86,7 +1072,6 @@ const PREF_JA_TO_EN = {
           const qualityText = item.snow_quality ? `Snow quality: ${item.snow_quality}` : null;
           const noteParts = [diffText, qualityText].filter(Boolean);
 
-          // Match Japanese name against our curated resorts list
           let localResort = null;
           for (const [jaKey, localId] of Object.entries(JA_TO_LOCAL_ID)) {
             if (item.name_ja && item.name_ja.includes(jaKey)) {
@@ -135,12 +1120,15 @@ const PREF_JA_TO_EN = {
           }
         });
 
-        // Update top header badge
         document.querySelectorAll('header span').forEach(el => {
           if (el.textContent.includes('Verified Snapshot')) {
-            el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Live SURF&SNOW (${payload.resorts.length} resorts) + Open-Meteo Forecast`;
+            el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Live SURF&amp;SNOW (${payload.resorts.length} resorts) + Open-Meteo Forecast`;
           }
         });
+        const pill = document.getElementById('snapshot-pill');
+        if (pill) {
+          pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span>SURF&amp;SNOW Updated: ${dateStr}`;
+        }
 
         renderRegionTabs();
         renderPrefectureControls();
@@ -171,3 +1159,6 @@ const PREF_JA_TO_EN = {
         if (resort) fetchLiveForecast(resort);
       });
     });
+  </script>
+</body>
+</html>
