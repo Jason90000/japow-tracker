@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T06:51:44.279098+00:00",
+  "updated_at": "2026-12-24T08:21:41.338188+00:00",
   "source": "SURF&SNOW (surfsnow.jp/search/list/spl_snow.php)",
   "total_resorts": 209,
   "resorts": [
@@ -14,33 +14,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0944we.htm"
-    },
-    {
-      "id": "r0275",
-      "name_ja": "星野リゾート ネコマ マウンテン(旧アルツ磐梯＆猫魔スキー場）",
-      "region": "Tohoku",
-      "prefecture_ja": "福島県",
-      "snow_depth_cm": 58,
-      "daily_diff_cm": -1,
-      "snow_quality_ja": "湿雪",
-      "snow_quality": "Wet Snow",
-      "slope_status_ja": "一部滑走可",
-      "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0275we.htm"
-    },
-    {
-      "id": "r0226",
-      "name_ja": "安比高原スキー場",
-      "region": "Tohoku",
-      "prefecture_ja": "岩手県",
-      "snow_depth_cm": 30,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": "人工雪",
-      "snow_quality": "Artificial Snow",
-      "slope_status_ja": "一部滑走可",
-      "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0226we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0944we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0944lc.htm"
     },
     {
       "id": "r0759",
@@ -53,7 +28,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0759we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0759we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0759lc.htm"
     },
     {
       "id": "r0270",
@@ -66,7 +42,36 @@
       "snow_quality": "Slushy Snow",
       "slope_status_ja": "一部滑走可",
       "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0270we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0270we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0270lc.htm"
+    },
+    {
+      "id": "r0275",
+      "name_ja": "星野リゾート ネコマ マウンテン(旧アルツ磐梯＆猫魔スキー場）",
+      "region": "Tohoku",
+      "prefecture_ja": "福島県",
+      "snow_depth_cm": 58,
+      "daily_diff_cm": -1,
+      "snow_quality_ja": "湿雪",
+      "snow_quality": "Wet Snow",
+      "slope_status_ja": "一部滑走可",
+      "slope_status": "Open (Partial)",
+      "source_url": "https://surfsnow.jp/guide/htm/r0275we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0275lc.htm"
+    },
+    {
+      "id": "r0226",
+      "name_ja": "安比高原スキー場",
+      "region": "Tohoku",
+      "prefecture_ja": "岩手県",
+      "snow_depth_cm": 30,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": "人工雪",
+      "snow_quality": "Artificial Snow",
+      "slope_status_ja": "一部滑走可",
+      "slope_status": "Open (Partial)",
+      "source_url": "https://surfsnow.jp/guide/htm/r0226we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0226lc.htm"
     },
     {
       "id": "r1025",
@@ -79,7 +84,8 @@
       "snow_quality": "Wet Snow",
       "slope_status_ja": "一部滑走可",
       "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r1025we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r1025we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r1025lc.htm"
     },
     {
       "id": "r0121",
@@ -92,7 +98,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0121we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0121we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0121lc.htm"
     },
     {
       "id": "r0258",
@@ -105,7 +112,8 @@
       "snow_quality": "Wet Snow",
       "slope_status_ja": "一部滑走可",
       "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0258we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0258we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0258lc.htm"
     },
     {
       "id": "r0122",
@@ -118,7 +126,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0122we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0122we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0122lc.htm"
     },
     {
       "id": "r0009",
@@ -131,20 +140,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0009we.htm"
-    },
-    {
-      "id": "r0211",
-      "name_ja": "天元台高原",
-      "region": "Tohoku",
-      "prefecture_ja": "山形県",
-      "snow_depth_cm": 125,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": "乾雪",
-      "snow_quality": "Dry Snow",
-      "slope_status_ja": "一部滑走不可",
-      "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0211we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0009we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0009lc.htm"
     },
     {
       "id": "r0333",
@@ -157,7 +154,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0333we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0333we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0333lc.htm"
     },
     {
       "id": "r0332",
@@ -170,7 +168,22 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0332we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0332we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0332lc.htm"
+    },
+    {
+      "id": "r0211",
+      "name_ja": "天元台高原",
+      "region": "Tohoku",
+      "prefecture_ja": "山形県",
+      "snow_depth_cm": 125,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": "乾雪",
+      "snow_quality": "Dry Snow",
+      "slope_status_ja": "一部滑走不可",
+      "slope_status": "Open (Partial)",
+      "source_url": "https://surfsnow.jp/guide/htm/r0211we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0211lc.htm"
     },
     {
       "id": "r0024",
@@ -183,7 +196,8 @@
       "snow_quality": "Dry Snow",
       "slope_status_ja": "一部滑走可",
       "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0024we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0024we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0024lc.htm"
     },
     {
       "id": "r0699",
@@ -196,241 +210,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0699we.htm"
-    },
-    {
-      "id": "r0696",
-      "name_ja": "そうまロマントピアスキー場",
-      "region": "Tohoku",
-      "prefecture_ja": "青森県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0696we.htm"
-    },
-    {
-      "id": "r0997",
-      "name_ja": "二本松塩沢スキー場",
-      "region": "Tohoku",
-      "prefecture_ja": "福島県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0997we.htm"
-    },
-    {
-      "id": "r0692",
-      "name_ja": "岩木山百沢スキー場",
-      "region": "Tohoku",
-      "prefecture_ja": "青森県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0692we.htm"
-    },
-    {
-      "id": "r0700",
-      "name_ja": "網張温泉スキー場",
-      "region": "Tohoku",
-      "prefecture_ja": "岩手県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0700we.htm"
-    },
-    {
-      "id": "r0728",
-      "name_ja": "秋田八幡平スキー場",
-      "region": "Tohoku",
-      "prefecture_ja": "秋田県",
-      "snow_depth_cm": 30,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": "湿雪",
-      "snow_quality": "Wet Snow",
-      "slope_status_ja": "一部滑走可",
-      "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0728we.htm"
-    },
-    {
-      "id": "r0734",
-      "name_ja": "松山スキー場",
-      "region": "Tohoku",
-      "prefecture_ja": "山形県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": null,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": null,
-      "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0734we.htm"
-    },
-    {
-      "id": "r0738",
-      "name_ja": "天童高原スキー場",
-      "region": "Tohoku",
-      "prefecture_ja": "山形県",
-      "snow_depth_cm": 5,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0738we.htm"
-    },
-    {
-      "id": "r0177",
-      "name_ja": "蔵王温泉スキー場",
-      "region": "Tohoku",
-      "prefecture_ja": "山形県",
-      "snow_depth_cm": 20,
-      "daily_diff_cm": 20,
-      "snow_quality_ja": "乾雪",
-      "snow_quality": "Dry Snow",
-      "slope_status_ja": "一部滑走可",
-      "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0177we.htm"
-    },
-    {
-      "id": "r1019",
-      "name_ja": "国見平スキー場",
-      "region": "Tohoku",
-      "prefecture_ja": "岩手県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r1019we.htm"
-    },
-    {
-      "id": "r0943",
-      "name_ja": "大鰐温泉スキー場",
-      "region": "Tohoku",
-      "prefecture_ja": "青森県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0943we.htm"
-    },
-    {
-      "id": "r0227",
-      "name_ja": "米沢スキー場",
-      "region": "Tohoku",
-      "prefecture_ja": "山形県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0227we.htm"
-    },
-    {
-      "id": "r0743",
-      "name_ja": "西川町民スキー場",
-      "region": "Tohoku",
-      "prefecture_ja": "山形県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": null,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": null,
-      "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0743we.htm"
-    },
-    {
-      "id": "r0747",
-      "name_ja": "月山スキー場",
-      "region": "Tohoku",
-      "prefecture_ja": "山形県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0747we.htm"
-    },
-    {
-      "id": "r0337",
-      "name_ja": "ファミリースノーパーク ばんだい×2",
-      "region": "Tohoku",
-      "prefecture_ja": "福島県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": null,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": null,
-      "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0337we.htm"
-    },
-    {
-      "id": "r0336",
-      "name_ja": "裏磐梯スキー場",
-      "region": "Tohoku",
-      "prefecture_ja": "福島県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0336we.htm"
-    },
-    {
-      "id": "r0704",
-      "name_ja": "八幡平市 田山スキー場",
-      "region": "Tohoku",
-      "prefecture_ja": "岩手県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0704we.htm"
-    },
-    {
-      "id": "r0005",
-      "name_ja": "リステルスキーファンタジア",
-      "region": "Tohoku",
-      "prefecture_ja": "福島県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": null,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0005we.htm"
-    },
-    {
-      "id": "r0708",
-      "name_ja": "町営湯田スキー場",
-      "region": "Tohoku",
-      "prefecture_ja": "岩手県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": null,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": null,
-      "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0708we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0699we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0699lc.htm"
     },
     {
       "id": "r0152",
@@ -443,7 +224,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0152we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0152we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0152lc.htm"
     },
     {
       "id": "r0256",
@@ -456,7 +238,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0256we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0256we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0256lc.htm"
     },
     {
       "id": "r0703",
@@ -469,7 +252,8 @@
       "snow_quality": null,
       "slope_status_ja": null,
       "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0703we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0703we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0703lc.htm"
     },
     {
       "id": "r0717",
@@ -482,7 +266,8 @@
       "snow_quality": null,
       "slope_status_ja": "滑走不可",
       "slope_status": "Closed",
-      "source_url": "https://surfsnow.jp/guide/htm/r0717we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0717we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0717lc.htm"
     },
     {
       "id": "r0713",
@@ -495,7 +280,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0713we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0713we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0713lc.htm"
     },
     {
       "id": "r0203",
@@ -508,7 +294,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0203we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0203we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0203lc.htm"
     },
     {
       "id": "r0104",
@@ -521,7 +308,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0104we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0104we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0104lc.htm"
     },
     {
       "id": "r0153",
@@ -534,20 +322,8 @@
       "snow_quality": null,
       "slope_status_ja": "シーズン終了",
       "slope_status": "Season Ended",
-      "source_url": "https://surfsnow.jp/guide/htm/r0153we.htm"
-    },
-    {
-      "id": "r0733",
-      "name_ja": "蔵王ライザワールド",
-      "region": "Tohoku",
-      "prefecture_ja": "山形県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0733we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0153we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0153lc.htm"
     },
     {
       "id": "r0689",
@@ -560,7 +336,22 @@
       "snow_quality": null,
       "slope_status_ja": null,
       "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0689we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0689we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0689lc.htm"
+    },
+    {
+      "id": "r0733",
+      "name_ja": "蔵王ライザワールド",
+      "region": "Tohoku",
+      "prefecture_ja": "山形県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0733we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0733lc.htm"
     },
     {
       "id": "r0079",
@@ -573,20 +364,8 @@
       "snow_quality": null,
       "slope_status_ja": null,
       "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0079we.htm"
-    },
-    {
-      "id": "r0691",
-      "name_ja": "七戸町営スキー場",
-      "region": "Tohoku",
-      "prefecture_ja": "青森県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0691we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0079we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0079lc.htm"
     },
     {
       "id": "r0216",
@@ -599,7 +378,22 @@
       "snow_quality": "Artificial Snow",
       "slope_status_ja": "一部滑走可",
       "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0216we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0216we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0216lc.htm"
+    },
+    {
+      "id": "r0691",
+      "name_ja": "七戸町営スキー場",
+      "region": "Tohoku",
+      "prefecture_ja": "青森県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0691we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0691lc.htm"
     },
     {
       "id": "r0695",
@@ -612,7 +406,8 @@
       "snow_quality": null,
       "slope_status_ja": null,
       "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0695we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0695we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0695lc.htm"
     },
     {
       "id": "r0723",
@@ -625,24 +420,26 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0723we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0723we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0723lc.htm"
     },
     {
-      "id": "r0762",
-      "name_ja": "尾瀬檜枝岐温泉スキー場",
+      "id": "r0997",
+      "name_ja": "二本松塩沢スキー場",
       "region": "Tohoku",
       "prefecture_ja": "福島県",
-      "snow_depth_cm": 1,
-      "daily_diff_cm": -1,
+      "snow_depth_cm": null,
+      "daily_diff_cm": 0,
       "snow_quality_ja": null,
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0762we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0997we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0997lc.htm"
     },
     {
-      "id": "r0687",
-      "name_ja": "むつ市釜臥山スキー場",
+      "id": "r0696",
+      "name_ja": "そうまロマントピアスキー場",
       "region": "Tohoku",
       "prefecture_ja": "青森県",
       "snow_depth_cm": null,
@@ -651,128 +448,110 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0687we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0696we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0696lc.htm"
     },
     {
-      "id": "r0236",
-      "name_ja": "みやぎ蔵王セントメリースキー場",
+      "id": "r0692",
+      "name_ja": "岩木山百沢スキー場",
       "region": "Tohoku",
-      "prefecture_ja": "宮城県",
+      "prefecture_ja": "青森県",
       "snow_depth_cm": null,
       "daily_diff_cm": 0,
       "snow_quality_ja": null,
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0236we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0692we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0692lc.htm"
     },
     {
-      "id": "r0739",
-      "name_ja": "やまがた 赤倉温泉スキー場",
+      "id": "r0700",
+      "name_ja": "網張温泉スキー場",
+      "region": "Tohoku",
+      "prefecture_ja": "岩手県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0700we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0700lc.htm"
+    },
+    {
+      "id": "r0728",
+      "name_ja": "秋田八幡平スキー場",
+      "region": "Tohoku",
+      "prefecture_ja": "秋田県",
+      "snow_depth_cm": 30,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": "湿雪",
+      "snow_quality": "Wet Snow",
+      "slope_status_ja": "一部滑走可",
+      "slope_status": "Open (Partial)",
+      "source_url": "https://surfsnow.jp/guide/htm/r0728we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0728lc.htm"
+    },
+    {
+      "id": "r0734",
+      "name_ja": "松山スキー場",
       "region": "Tohoku",
       "prefecture_ja": "山形県",
       "snow_depth_cm": null,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0739we.htm"
-    },
-    {
-      "id": "r0731",
-      "name_ja": "大仙市営大曲ファミリースキー場",
-      "region": "Tohoku",
-      "prefecture_ja": "秋田県",
-      "snow_depth_cm": null,
       "daily_diff_cm": null,
       "snow_quality_ja": null,
       "snow_quality": null,
       "slope_status_ja": null,
       "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0731we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0734we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0734lc.htm"
     },
     {
-      "id": "r0721",
-      "name_ja": "水晶山スキー場",
+      "id": "r0738",
+      "name_ja": "天童高原スキー場",
       "region": "Tohoku",
-      "prefecture_ja": "秋田県",
-      "snow_depth_cm": null,
+      "prefecture_ja": "山形県",
+      "snow_depth_cm": 5,
       "daily_diff_cm": 0,
       "snow_quality_ja": null,
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0721we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0738we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0738lc.htm"
     },
     {
-      "id": "r0235",
-      "name_ja": "みやぎ蔵王七ヶ宿スキー場",
-      "region": "Tohoku",
-      "prefecture_ja": "宮城県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": null,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": null,
-      "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0235we.htm"
-    },
-    {
-      "id": "r0973",
-      "name_ja": "自由屋サマーゲレンデ",
-      "region": "Tohoku",
-      "prefecture_ja": "岩手県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": null,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": null,
-      "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0973we.htm"
-    },
-    {
-      "id": "r0693",
-      "name_ja": "奥入瀬渓流温泉スキー場",
-      "region": "Tohoku",
-      "prefecture_ja": "青森県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0693we.htm"
-    },
-    {
-      "id": "r0701",
-      "name_ja": "平庭高原スキー場",
-      "region": "Tohoku",
-      "prefecture_ja": "岩手県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0701we.htm"
-    },
-    {
-      "id": "r0742",
-      "name_ja": "湯殿山スキー場",
+      "id": "r0177",
+      "name_ja": "蔵王温泉スキー場",
       "region": "Tohoku",
       "prefecture_ja": "山形県",
       "snow_depth_cm": 20,
+      "daily_diff_cm": 20,
+      "snow_quality_ja": "乾雪",
+      "snow_quality": "Dry Snow",
+      "slope_status_ja": "一部滑走可",
+      "slope_status": "Open (Partial)",
+      "source_url": "https://surfsnow.jp/guide/htm/r0177we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0177lc.htm"
+    },
+    {
+      "id": "r1019",
+      "name_ja": "国見平スキー場",
+      "region": "Tohoku",
+      "prefecture_ja": "岩手県",
+      "snow_depth_cm": null,
       "daily_diff_cm": 0,
       "snow_quality_ja": null,
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0742we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r1019we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r1019lc.htm"
     },
     {
-      "id": "r0746",
-      "name_ja": "蔵王猿倉スキー場",
+      "id": "r0227",
+      "name_ja": "米沢スキー場",
       "region": "Tohoku",
       "prefecture_ja": "山形県",
       "snow_depth_cm": null,
@@ -781,59 +560,120 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0746we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0227we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0227lc.htm"
     },
     {
-      "id": "r0719",
-      "name_ja": "阿仁スキー場",
+      "id": "r0743",
+      "name_ja": "西川町民スキー場",
       "region": "Tohoku",
-      "prefecture_ja": "秋田県",
-      "snow_depth_cm": 10,
-      "daily_diff_cm": 0,
+      "prefecture_ja": "山形県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": null,
       "snow_quality_ja": null,
       "snow_quality": null,
-      "slope_status_ja": "滑走不可",
-      "slope_status": "Closed",
-      "source_url": "https://surfsnow.jp/guide/htm/r0719we.htm"
+      "slope_status_ja": null,
+      "slope_status": "Pending",
+      "source_url": "https://surfsnow.jp/guide/htm/r0743we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0743lc.htm"
     },
     {
-      "id": "r0263",
-      "name_ja": "たざわ湖スキー場",
+      "id": "r0943",
+      "name_ja": "大鰐温泉スキー場",
       "region": "Tohoku",
-      "prefecture_ja": "秋田県",
+      "prefecture_ja": "青森県",
       "snow_depth_cm": null,
       "daily_diff_cm": 0,
       "snow_quality_ja": null,
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0263we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0943we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0943lc.htm"
     },
     {
-      "id": "r0715",
-      "name_ja": "泉ヶ岳スキー場",
+      "id": "r0337",
+      "name_ja": "ファミリースノーパーク ばんだい×2",
       "region": "Tohoku",
-      "prefecture_ja": "宮城県",
+      "prefecture_ja": "福島県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": null,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": null,
+      "slope_status": "Pending",
+      "source_url": "https://surfsnow.jp/guide/htm/r0337we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0337lc.htm"
+    },
+    {
+      "id": "r0747",
+      "name_ja": "月山スキー場",
+      "region": "Tohoku",
+      "prefecture_ja": "山形県",
       "snow_depth_cm": null,
       "daily_diff_cm": 0,
       "snow_quality_ja": null,
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0715we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0747we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0747lc.htm"
     },
     {
-      "id": "r0950",
-      "name_ja": "花輪スキー場",
+      "id": "r0336",
+      "name_ja": "裏磐梯スキー場",
       "region": "Tohoku",
-      "prefecture_ja": "秋田県",
+      "prefecture_ja": "福島県",
       "snow_depth_cm": null,
       "daily_diff_cm": 0,
       "snow_quality_ja": null,
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0950we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0336we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0336lc.htm"
+    },
+    {
+      "id": "r0704",
+      "name_ja": "八幡平市 田山スキー場",
+      "region": "Tohoku",
+      "prefecture_ja": "岩手県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0704we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0704lc.htm"
+    },
+    {
+      "id": "r0708",
+      "name_ja": "町営湯田スキー場",
+      "region": "Tohoku",
+      "prefecture_ja": "岩手県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": null,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": null,
+      "slope_status": "Pending",
+      "source_url": "https://surfsnow.jp/guide/htm/r0708we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0708lc.htm"
+    },
+    {
+      "id": "r0005",
+      "name_ja": "リステルスキーファンタジア",
+      "region": "Tohoku",
+      "prefecture_ja": "福島県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": null,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0005we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0005lc.htm"
     },
     {
       "id": "r0745",
@@ -846,7 +686,8 @@
       "snow_quality": null,
       "slope_status_ja": null,
       "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0745we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0745we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0745lc.htm"
     },
     {
       "id": "r0741",
@@ -859,7 +700,8 @@
       "snow_quality": null,
       "slope_status_ja": "滑走不可",
       "slope_status": "Closed",
-      "source_url": "https://surfsnow.jp/guide/htm/r0741we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0741we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0741lc.htm"
     },
     {
       "id": "r0716",
@@ -872,7 +714,8 @@
       "snow_quality": null,
       "slope_status_ja": null,
       "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0716we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0716we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0716lc.htm"
     },
     {
       "id": "r0217",
@@ -885,20 +728,8 @@
       "snow_quality": null,
       "slope_status_ja": "一部滑走不可",
       "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0217we.htm"
-    },
-    {
-      "id": "r0955",
-      "name_ja": "リステルウォータージャンプ",
-      "region": "Tohoku",
-      "prefecture_ja": "福島県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": null,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": null,
-      "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0955we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0217we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0217lc.htm"
     },
     {
       "id": "r0175",
@@ -911,7 +742,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0175we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0175we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0175lc.htm"
     },
     {
       "id": "r0755",
@@ -924,7 +756,22 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0755we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0755we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0755lc.htm"
+    },
+    {
+      "id": "r0955",
+      "name_ja": "リステルウォータージャンプ",
+      "region": "Tohoku",
+      "prefecture_ja": "福島県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": null,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": null,
+      "slope_status": "Pending",
+      "source_url": "https://surfsnow.jp/guide/htm/r0955we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0955lc.htm"
     },
     {
       "id": "r0751",
@@ -937,7 +784,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0751we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0751we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0751lc.htm"
     },
     {
       "id": "r0251",
@@ -950,20 +798,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0251we.htm"
-    },
-    {
-      "id": "r0722",
-      "name_ja": "大仙市営協和スキー場",
-      "region": "Tohoku",
-      "prefecture_ja": "秋田県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0722we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0251we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0251lc.htm"
     },
     {
       "id": "r0186",
@@ -976,7 +812,22 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0186we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0186we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0186lc.htm"
+    },
+    {
+      "id": "r0722",
+      "name_ja": "大仙市営協和スキー場",
+      "region": "Tohoku",
+      "prefecture_ja": "秋田県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0722we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0722lc.htm"
     },
     {
       "id": "r0694",
@@ -989,7 +840,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0694we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0694we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0694lc.htm"
     },
     {
       "id": "r0250",
@@ -1002,7 +854,8 @@
       "snow_quality": "Wet Snow",
       "slope_status_ja": "滑走不可",
       "slope_status": "Closed",
-      "source_url": "https://surfsnow.jp/guide/htm/r0250we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0250we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0250lc.htm"
     },
     {
       "id": "r0972",
@@ -1015,7 +868,8 @@
       "snow_quality": null,
       "slope_status_ja": null,
       "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0972we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0972we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0972lc.htm"
     },
     {
       "id": "r0740",
@@ -1028,7 +882,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0740we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0740we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0740lc.htm"
     },
     {
       "id": "r0732",
@@ -1041,33 +896,232 @@
       "snow_quality": null,
       "slope_status_ja": null,
       "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0732we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0732we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0732lc.htm"
     },
     {
-      "id": "r0690",
-      "name_ja": "モヤヒルズ",
+      "id": "r0236",
+      "name_ja": "みやぎ蔵王セントメリースキー場",
       "region": "Tohoku",
-      "prefecture_ja": "青森県",
-      "snow_depth_cm": 0,
+      "prefecture_ja": "宮城県",
+      "snow_depth_cm": null,
       "daily_diff_cm": 0,
       "snow_quality_ja": null,
       "snow_quality": null,
-      "slope_status_ja": "滑走不可",
-      "slope_status": "Closed",
-      "source_url": "https://surfsnow.jp/guide/htm/r0690we.htm"
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0236we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0236lc.htm"
     },
     {
-      "id": "r0991",
-      "name_ja": "くのへスキー場",
+      "id": "r0762",
+      "name_ja": "尾瀬檜枝岐温泉スキー場",
+      "region": "Tohoku",
+      "prefecture_ja": "福島県",
+      "snow_depth_cm": 1,
+      "daily_diff_cm": -1,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0762we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0762lc.htm"
+    },
+    {
+      "id": "r0687",
+      "name_ja": "むつ市釜臥山スキー場",
+      "region": "Tohoku",
+      "prefecture_ja": "青森県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0687we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0687lc.htm"
+    },
+    {
+      "id": "r0739",
+      "name_ja": "やまがた 赤倉温泉スキー場",
+      "region": "Tohoku",
+      "prefecture_ja": "山形県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0739we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0739lc.htm"
+    },
+    {
+      "id": "r0731",
+      "name_ja": "大仙市営大曲ファミリースキー場",
+      "region": "Tohoku",
+      "prefecture_ja": "秋田県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": null,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": null,
+      "slope_status": "Pending",
+      "source_url": "https://surfsnow.jp/guide/htm/r0731we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0731lc.htm"
+    },
+    {
+      "id": "r0721",
+      "name_ja": "水晶山スキー場",
+      "region": "Tohoku",
+      "prefecture_ja": "秋田県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0721we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0721lc.htm"
+    },
+    {
+      "id": "r0235",
+      "name_ja": "みやぎ蔵王七ヶ宿スキー場",
+      "region": "Tohoku",
+      "prefecture_ja": "宮城県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": null,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": null,
+      "slope_status": "Pending",
+      "source_url": "https://surfsnow.jp/guide/htm/r0235we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0235lc.htm"
+    },
+    {
+      "id": "r0973",
+      "name_ja": "自由屋サマーゲレンデ",
       "region": "Tohoku",
       "prefecture_ja": "岩手県",
       "snow_depth_cm": null,
       "daily_diff_cm": null,
       "snow_quality_ja": null,
       "snow_quality": null,
-      "slope_status_ja": "閉鎖中",
+      "slope_status_ja": null,
+      "slope_status": "Pending",
+      "source_url": "https://surfsnow.jp/guide/htm/r0973we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0973lc.htm"
+    },
+    {
+      "id": "r0693",
+      "name_ja": "奥入瀬渓流温泉スキー場",
+      "region": "Tohoku",
+      "prefecture_ja": "青森県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0693we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0693lc.htm"
+    },
+    {
+      "id": "r0701",
+      "name_ja": "平庭高原スキー場",
+      "region": "Tohoku",
+      "prefecture_ja": "岩手県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0701we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0701lc.htm"
+    },
+    {
+      "id": "r0742",
+      "name_ja": "湯殿山スキー場",
+      "region": "Tohoku",
+      "prefecture_ja": "山形県",
+      "snow_depth_cm": 20,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0742we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0742lc.htm"
+    },
+    {
+      "id": "r0719",
+      "name_ja": "阿仁スキー場",
+      "region": "Tohoku",
+      "prefecture_ja": "秋田県",
+      "snow_depth_cm": 10,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "滑走不可",
       "slope_status": "Closed",
-      "source_url": "https://surfsnow.jp/guide/htm/r0991we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0719we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0719lc.htm"
+    },
+    {
+      "id": "r0746",
+      "name_ja": "蔵王猿倉スキー場",
+      "region": "Tohoku",
+      "prefecture_ja": "山形県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0746we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0746lc.htm"
+    },
+    {
+      "id": "r0263",
+      "name_ja": "たざわ湖スキー場",
+      "region": "Tohoku",
+      "prefecture_ja": "秋田県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0263we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0263lc.htm"
+    },
+    {
+      "id": "r0715",
+      "name_ja": "泉ヶ岳スキー場",
+      "region": "Tohoku",
+      "prefecture_ja": "宮城県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0715we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0715lc.htm"
+    },
+    {
+      "id": "r0950",
+      "name_ja": "花輪スキー場",
+      "region": "Tohoku",
+      "prefecture_ja": "秋田県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0950we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0950lc.htm"
     },
     {
       "id": "r0748",
@@ -1080,7 +1134,8 @@
       "snow_quality": null,
       "slope_status_ja": "一時運休",
       "slope_status": "Suspended",
-      "source_url": "https://surfsnow.jp/guide/htm/r0748we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0748we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0748lc.htm"
     },
     {
       "id": "r0764",
@@ -1093,7 +1148,8 @@
       "snow_quality": null,
       "slope_status_ja": "一時運休",
       "slope_status": "Suspended",
-      "source_url": "https://surfsnow.jp/guide/htm/r0764we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0764we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0764lc.htm"
     },
     {
       "id": "r0992",
@@ -1106,7 +1162,8 @@
       "snow_quality": null,
       "slope_status_ja": null,
       "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0992we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0992we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0992lc.htm"
     },
     {
       "id": "r0996",
@@ -1119,59 +1176,36 @@
       "snow_quality": null,
       "slope_status_ja": null,
       "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0996we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0996we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0996lc.htm"
     },
     {
-      "id": "r0766",
-      "name_ja": "喜多方市三ノ倉スキー場",
+      "id": "r0991",
+      "name_ja": "くのへスキー場",
       "region": "Tohoku",
-      "prefecture_ja": "福島県",
+      "prefecture_ja": "岩手県",
       "snow_depth_cm": null,
       "daily_diff_cm": null,
       "snow_quality_ja": null,
       "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0766we.htm"
+      "slope_status_ja": "閉鎖中",
+      "slope_status": "Closed",
+      "source_url": "https://surfsnow.jp/guide/htm/r0991we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0991lc.htm"
     },
     {
-      "id": "r0725",
-      "name_ja": "横手市天下森スキー場",
+      "id": "r0690",
+      "name_ja": "モヤヒルズ",
       "region": "Tohoku",
-      "prefecture_ja": "秋田県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": null,
+      "prefecture_ja": "青森県",
+      "snow_depth_cm": 0,
+      "daily_diff_cm": 0,
       "snow_quality_ja": null,
       "snow_quality": null,
-      "slope_status_ja": null,
-      "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0725we.htm"
-    },
-    {
-      "id": "r0994",
-      "name_ja": "上野々スキー場",
-      "region": "Tohoku",
-      "prefecture_ja": "宮城県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": null,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": null,
-      "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0994we.htm"
-    },
-    {
-      "id": "r0752",
-      "name_ja": "小国町横根スキー場",
-      "region": "Tohoku",
-      "prefecture_ja": "山形県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": null,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": null,
-      "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0752we.htm"
+      "slope_status_ja": "滑走不可",
+      "slope_status": "Closed",
+      "source_url": "https://surfsnow.jp/guide/htm/r0690we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0690lc.htm"
     },
     {
       "id": "r0702",
@@ -1184,7 +1218,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0702we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0702we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0702lc.htm"
     },
     {
       "id": "r0995",
@@ -1197,7 +1232,8 @@
       "snow_quality": null,
       "slope_status_ja": null,
       "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0995we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0995we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0995lc.htm"
     },
     {
       "id": "r0765",
@@ -1210,7 +1246,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0765we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0765we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0765lc.htm"
     },
     {
       "id": "r0688",
@@ -1223,59 +1260,64 @@
       "snow_quality": null,
       "slope_status_ja": null,
       "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0688we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0688we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0688lc.htm"
     },
     {
-      "id": "r0047",
-      "name_ja": "苗場スキー場",
-      "region": "Niigata",
-      "prefecture_ja": "新潟県",
-      "snow_depth_cm": 20,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "一部滑走可",
-      "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0047we.htm"
-    },
-    {
-      "id": "r0001",
-      "name_ja": "GALA湯沢スキー場",
-      "region": "Niigata",
-      "prefecture_ja": "新潟県",
-      "snow_depth_cm": 0,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "滑走不可",
-      "slope_status": "Closed",
-      "source_url": "https://surfsnow.jp/guide/htm/r0001we.htm"
-    },
-    {
-      "id": "r0070",
-      "name_ja": "かぐらスキー場",
-      "region": "Niigata",
-      "prefecture_ja": "新潟県",
-      "snow_depth_cm": 40,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": "人工雪",
-      "snow_quality": "Artificial Snow",
-      "slope_status_ja": "一部滑走可",
-      "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0070we.htm"
-    },
-    {
-      "id": "r0132",
-      "name_ja": "妙高杉ノ原スキー場",
-      "region": "Niigata",
-      "prefecture_ja": "新潟県",
+      "id": "r0766",
+      "name_ja": "喜多方市三ノ倉スキー場",
+      "region": "Tohoku",
+      "prefecture_ja": "福島県",
       "snow_depth_cm": null,
-      "daily_diff_cm": 0,
+      "daily_diff_cm": null,
       "snow_quality_ja": null,
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0132we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0766we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0766lc.htm"
+    },
+    {
+      "id": "r0725",
+      "name_ja": "横手市天下森スキー場",
+      "region": "Tohoku",
+      "prefecture_ja": "秋田県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": null,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": null,
+      "slope_status": "Pending",
+      "source_url": "https://surfsnow.jp/guide/htm/r0725we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0725lc.htm"
+    },
+    {
+      "id": "r0994",
+      "name_ja": "上野々スキー場",
+      "region": "Tohoku",
+      "prefecture_ja": "宮城県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": null,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": null,
+      "slope_status": "Pending",
+      "source_url": "https://surfsnow.jp/guide/htm/r0994we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0994lc.htm"
+    },
+    {
+      "id": "r0752",
+      "name_ja": "小国町横根スキー場",
+      "region": "Tohoku",
+      "prefecture_ja": "山形県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": null,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": null,
+      "slope_status": "Pending",
+      "source_url": "https://surfsnow.jp/guide/htm/r0752we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0752lc.htm"
     },
     {
       "id": "r0083",
@@ -1288,7 +1330,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0083we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0083we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0083lc.htm"
     },
     {
       "id": "r0789",
@@ -1301,7 +1344,8 @@
       "snow_quality": "Dry Snow",
       "slope_status_ja": "一部滑走可",
       "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0789we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0789we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0789lc.htm"
     },
     {
       "id": "r0037",
@@ -1314,7 +1358,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0037we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0037we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0037lc.htm"
     },
     {
       "id": "r0020",
@@ -1327,7 +1372,64 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0020we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0020we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0020lc.htm"
+    },
+    {
+      "id": "r0047",
+      "name_ja": "苗場スキー場",
+      "region": "Niigata",
+      "prefecture_ja": "新潟県",
+      "snow_depth_cm": 20,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "一部滑走可",
+      "slope_status": "Open (Partial)",
+      "source_url": "https://surfsnow.jp/guide/htm/r0047we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0047lc.htm"
+    },
+    {
+      "id": "r0001",
+      "name_ja": "GALA湯沢スキー場",
+      "region": "Niigata",
+      "prefecture_ja": "新潟県",
+      "snow_depth_cm": 0,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "滑走不可",
+      "slope_status": "Closed",
+      "source_url": "https://surfsnow.jp/guide/htm/r0001we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0001lc.htm"
+    },
+    {
+      "id": "r0070",
+      "name_ja": "かぐらスキー場",
+      "region": "Niigata",
+      "prefecture_ja": "新潟県",
+      "snow_depth_cm": 40,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": "人工雪",
+      "snow_quality": "Artificial Snow",
+      "slope_status_ja": "一部滑走可",
+      "slope_status": "Open (Partial)",
+      "source_url": "https://surfsnow.jp/guide/htm/r0070we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0070lc.htm"
+    },
+    {
+      "id": "r0132",
+      "name_ja": "妙高杉ノ原スキー場",
+      "region": "Niigata",
+      "prefecture_ja": "新潟県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0132we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0132lc.htm"
     },
     {
       "id": "r0156",
@@ -1340,7 +1442,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0156we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0156we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0156lc.htm"
     },
     {
       "id": "r0788",
@@ -1353,33 +1456,8 @@
       "snow_quality": "Fresh Snow",
       "slope_status_ja": "滑走不可",
       "slope_status": "Closed",
-      "source_url": "https://surfsnow.jp/guide/htm/r0788we.htm"
-    },
-    {
-      "id": "r0154",
-      "name_ja": "湯沢パークスキー場",
-      "region": "Niigata",
-      "prefecture_ja": "新潟県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0154we.htm"
-    },
-    {
-      "id": "r0044",
-      "name_ja": "六日町八海山スキー場",
-      "region": "Niigata",
-      "prefecture_ja": "新潟県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0044we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0788we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0788lc.htm"
     },
     {
       "id": "r0046",
@@ -1392,11 +1470,12 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0046we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0046we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0046lc.htm"
     },
     {
-      "id": "r0782",
-      "name_ja": "シャルマン火打スキー場",
+      "id": "r0154",
+      "name_ja": "湯沢パークスキー場",
       "region": "Niigata",
       "prefecture_ja": "新潟県",
       "snow_depth_cm": null,
@@ -1405,7 +1484,22 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0782we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0154we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0154lc.htm"
+    },
+    {
+      "id": "r0044",
+      "name_ja": "六日町八海山スキー場",
+      "region": "Niigata",
+      "prefecture_ja": "新潟県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0044we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0044lc.htm"
     },
     {
       "id": "r0168",
@@ -1418,7 +1512,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0168we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0168we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0168lc.htm"
     },
     {
       "id": "r0084",
@@ -1431,7 +1526,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0084we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0084we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0084lc.htm"
     },
     {
       "id": "r0799",
@@ -1444,7 +1540,22 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0799we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0799we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0799lc.htm"
+    },
+    {
+      "id": "r0782",
+      "name_ja": "シャルマン火打スキー場",
+      "region": "Niigata",
+      "prefecture_ja": "新潟県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0782we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0782lc.htm"
     },
     {
       "id": "r0298",
@@ -1457,7 +1568,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0298we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0298we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0298lc.htm"
     },
     {
       "id": "r0796",
@@ -1470,7 +1582,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0796we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0796we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0796lc.htm"
     },
     {
       "id": "r0150",
@@ -1483,20 +1596,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0150we.htm"
-    },
-    {
-      "id": "r1020",
-      "name_ja": "アライマウンテンリゾート（旧ロッテアライリゾート）",
-      "region": "Niigata",
-      "prefecture_ja": "新潟県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r1020we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0150we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0150lc.htm"
     },
     {
       "id": "r0276",
@@ -1509,7 +1610,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0276we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0276we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0276lc.htm"
     },
     {
       "id": "r0039",
@@ -1522,7 +1624,8 @@
       "snow_quality": null,
       "slope_status_ja": "シーズン終了",
       "slope_status": "Season Ended",
-      "source_url": "https://surfsnow.jp/guide/htm/r0039we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0039we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0039lc.htm"
     },
     {
       "id": "r0970",
@@ -1535,50 +1638,12 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0970we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0970we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0970lc.htm"
     },
     {
-      "id": "r0158",
-      "name_ja": "シャトー塩沢",
-      "region": "Niigata",
-      "prefecture_ja": "新潟県",
-      "snow_depth_cm": 0,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0158we.htm"
-    },
-    {
-      "id": "r0814",
-      "name_ja": "赤倉温泉スキー場",
-      "region": "Niigata",
-      "prefecture_ja": "新潟県",
-      "snow_depth_cm": 5,
-      "daily_diff_cm": -5,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0814we.htm"
-    },
-    {
-      "id": "r0301",
-      "name_ja": "湯沢高原スキー場",
-      "region": "Niigata",
-      "prefecture_ja": "新潟県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": null,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0301we.htm"
-    },
-    {
-      "id": "r0804",
-      "name_ja": "ぶどうスノーリゾート(旧 村上市ぶどうスキー場)",
+      "id": "r1020",
+      "name_ja": "アライマウンテンリゾート（旧ロッテアライリゾート）",
       "region": "Niigata",
       "prefecture_ja": "新潟県",
       "snow_depth_cm": null,
@@ -1587,20 +1652,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0804we.htm"
-    },
-    {
-      "id": "r0808",
-      "name_ja": "金谷山スキー場",
-      "region": "Niigata",
-      "prefecture_ja": "新潟県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "シーズン終了",
-      "slope_status": "Season Ended",
-      "source_url": "https://surfsnow.jp/guide/htm/r0808we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r1020we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r1020lc.htm"
     },
     {
       "id": "r0807",
@@ -1613,7 +1666,8 @@
       "snow_quality": null,
       "slope_status_ja": null,
       "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0807we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0807we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0807lc.htm"
     },
     {
       "id": "r0813",
@@ -1626,7 +1680,8 @@
       "snow_quality": null,
       "slope_status_ja": null,
       "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0813we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0813we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0813lc.htm"
     },
     {
       "id": "r0964",
@@ -1639,7 +1694,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0964we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0964we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0964lc.htm"
     },
     {
       "id": "r0791",
@@ -1652,7 +1708,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0791we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0791we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0791lc.htm"
     },
     {
       "id": "r0795",
@@ -1665,24 +1722,40 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0795we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0795we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0795lc.htm"
     },
     {
-      "id": "r0783",
-      "name_ja": "関温泉スキー場",
+      "id": "r0158",
+      "name_ja": "シャトー塩沢",
       "region": "Niigata",
       "prefecture_ja": "新潟県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": null,
+      "snow_depth_cm": 0,
+      "daily_diff_cm": 0,
       "snow_quality_ja": null,
       "snow_quality": null,
-      "slope_status_ja": null,
-      "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0783we.htm"
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0158we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0158lc.htm"
     },
     {
-      "id": "r0797",
-      "name_ja": "薬師スキー場",
+      "id": "r0814",
+      "name_ja": "赤倉温泉スキー場",
+      "region": "Niigata",
+      "prefecture_ja": "新潟県",
+      "snow_depth_cm": 5,
+      "daily_diff_cm": -5,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0814we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0814lc.htm"
+    },
+    {
+      "id": "r0804",
+      "name_ja": "ぶどうスノーリゾート(旧 村上市ぶどうスキー場)",
       "region": "Niigata",
       "prefecture_ja": "新潟県",
       "snow_depth_cm": null,
@@ -1691,59 +1764,36 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0797we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0804we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0804lc.htm"
     },
     {
-      "id": "r0801",
-      "name_ja": "長岡市営スキー場",
+      "id": "r0301",
+      "name_ja": "湯沢高原スキー場",
       "region": "Niigata",
       "prefecture_ja": "新潟県",
       "snow_depth_cm": null,
       "daily_diff_cm": null,
       "snow_quality_ja": null,
       "snow_quality": null,
-      "slope_status_ja": null,
-      "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0801we.htm"
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0301we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0301lc.htm"
     },
     {
-      "id": "r0805",
-      "name_ja": "高柳ガルルのスキー場",
-      "region": "Niigata",
-      "prefecture_ja": "新潟県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": null,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": null,
-      "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0805we.htm"
-    },
-    {
-      "id": "r0809",
-      "name_ja": "休暇村妙高 ルンルンスキー場",
-      "region": "Niigata",
-      "prefecture_ja": "新潟県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": null,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": null,
-      "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0809we.htm"
-    },
-    {
-      "id": "r0811",
-      "name_ja": "糸魚川シーサイドバレースキー場",
+      "id": "r0808",
+      "name_ja": "金谷山スキー場",
       "region": "Niigata",
       "prefecture_ja": "新潟県",
       "snow_depth_cm": null,
       "daily_diff_cm": 0,
       "snow_quality_ja": null,
       "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0811we.htm"
+      "slope_status_ja": "シーズン終了",
+      "slope_status": "Season Ended",
+      "source_url": "https://surfsnow.jp/guide/htm/r0808we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0808lc.htm"
     },
     {
       "id": "r0812",
@@ -1756,7 +1806,8 @@
       "snow_quality": null,
       "slope_status_ja": null,
       "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0812we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0812we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0812lc.htm"
     },
     {
       "id": "r0806",
@@ -1769,7 +1820,8 @@
       "snow_quality": null,
       "slope_status_ja": null,
       "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0806we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0806we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0806lc.htm"
     },
     {
       "id": "r0802",
@@ -1782,7 +1834,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0802we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0802we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0802lc.htm"
     },
     {
       "id": "r0810",
@@ -1795,7 +1848,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0810we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0810we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0810lc.htm"
     },
     {
       "id": "r0784",
@@ -1808,7 +1862,92 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0784we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0784we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0784lc.htm"
+    },
+    {
+      "id": "r0783",
+      "name_ja": "関温泉スキー場",
+      "region": "Niigata",
+      "prefecture_ja": "新潟県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": null,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": null,
+      "slope_status": "Pending",
+      "source_url": "https://surfsnow.jp/guide/htm/r0783we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0783lc.htm"
+    },
+    {
+      "id": "r0797",
+      "name_ja": "薬師スキー場",
+      "region": "Niigata",
+      "prefecture_ja": "新潟県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0797we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0797lc.htm"
+    },
+    {
+      "id": "r0801",
+      "name_ja": "長岡市営スキー場",
+      "region": "Niigata",
+      "prefecture_ja": "新潟県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": null,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": null,
+      "slope_status": "Pending",
+      "source_url": "https://surfsnow.jp/guide/htm/r0801we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0801lc.htm"
+    },
+    {
+      "id": "r0805",
+      "name_ja": "高柳ガルルのスキー場",
+      "region": "Niigata",
+      "prefecture_ja": "新潟県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": null,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": null,
+      "slope_status": "Pending",
+      "source_url": "https://surfsnow.jp/guide/htm/r0805we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0805lc.htm"
+    },
+    {
+      "id": "r0809",
+      "name_ja": "休暇村妙高 ルンルンスキー場",
+      "region": "Niigata",
+      "prefecture_ja": "新潟県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": null,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": null,
+      "slope_status": "Pending",
+      "source_url": "https://surfsnow.jp/guide/htm/r0809we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0809lc.htm"
+    },
+    {
+      "id": "r0811",
+      "name_ja": "糸魚川シーサイドバレースキー場",
+      "region": "Niigata",
+      "prefecture_ja": "新潟県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0811we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0811lc.htm"
     },
     {
       "id": "r0780",
@@ -1821,7 +1960,8 @@
       "snow_quality": null,
       "slope_status_ja": null,
       "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0780we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0780we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0780lc.htm"
     },
     {
       "id": "r0793",
@@ -1834,7 +1974,8 @@
       "snow_quality": null,
       "slope_status_ja": null,
       "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0793we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0793we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0793lc.htm"
     },
     {
       "id": "r1010",
@@ -1847,20 +1988,8 @@
       "snow_quality": null,
       "slope_status_ja": null,
       "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r1010we.htm"
-    },
-    {
-      "id": "r0033",
-      "name_ja": "白馬コルチナスキー場",
-      "region": "Nagano",
-      "prefecture_ja": "長野県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0033we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r1010we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r1010lc.htm"
     },
     {
       "id": "r0016",
@@ -1873,7 +2002,8 @@
       "snow_quality": "Slushy Snow",
       "slope_status_ja": "滑走不可",
       "slope_status": "Closed",
-      "source_url": "https://surfsnow.jp/guide/htm/r0016we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0016we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0016lc.htm"
     },
     {
       "id": "r0297",
@@ -1886,7 +2016,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0297we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0297we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0297lc.htm"
     },
     {
       "id": "r0202",
@@ -1899,7 +2030,8 @@
       "snow_quality": "Wet Snow",
       "slope_status_ja": "滑走不可",
       "slope_status": "Closed",
-      "source_url": "https://surfsnow.jp/guide/htm/r0202we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0202we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0202lc.htm"
     },
     {
       "id": "r0142",
@@ -1912,20 +2044,22 @@
       "snow_quality": null,
       "slope_status_ja": "一部滑走可",
       "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0142we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0142we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0142lc.htm"
     },
     {
-      "id": "r0129",
-      "name_ja": "軽井沢プリンスホテルスキー場",
+      "id": "r0033",
+      "name_ja": "白馬コルチナスキー場",
       "region": "Nagano",
       "prefecture_ja": "長野県",
-      "snow_depth_cm": 50,
+      "snow_depth_cm": null,
       "daily_diff_cm": 0,
-      "snow_quality_ja": "人工雪",
-      "snow_quality": "Artificial Snow",
-      "slope_status_ja": "一部滑走可",
-      "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0129we.htm"
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0033we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0033lc.htm"
     },
     {
       "id": "r0130",
@@ -1938,7 +2072,8 @@
       "snow_quality": "Artificial Snow",
       "slope_status_ja": "一部滑走可",
       "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0130we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0130we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0130lc.htm"
     },
     {
       "id": "r0112",
@@ -1951,7 +2086,22 @@
       "snow_quality": "Wet Snow",
       "slope_status_ja": "一部滑走可",
       "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0112we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0112we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0112lc.htm"
+    },
+    {
+      "id": "r0129",
+      "name_ja": "軽井沢プリンスホテルスキー場",
+      "region": "Nagano",
+      "prefecture_ja": "長野県",
+      "snow_depth_cm": 50,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": "人工雪",
+      "snow_quality": "Artificial Snow",
+      "slope_status_ja": "一部滑走可",
+      "slope_status": "Open (Partial)",
+      "source_url": "https://surfsnow.jp/guide/htm/r0129we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0129lc.htm"
     },
     {
       "id": "r0068",
@@ -1964,7 +2114,8 @@
       "snow_quality": "Artificial Snow",
       "slope_status_ja": "一部滑走可",
       "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0068we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0068we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0068lc.htm"
     },
     {
       "id": "r0106",
@@ -1977,20 +2128,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0106we.htm"
-    },
-    {
-      "id": "r0160",
-      "name_ja": "奥志賀高原スキー場",
-      "region": "Nagano",
-      "prefecture_ja": "長野県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0160we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0106we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0106lc.htm"
     },
     {
       "id": "r0108",
@@ -2003,11 +2142,12 @@
       "snow_quality": "Dry Snow",
       "slope_status_ja": "一部滑走可",
       "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0108we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0108we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0108lc.htm"
     },
     {
-      "id": "r0006",
-      "name_ja": "いいづなリゾートスキー場",
+      "id": "r0160",
+      "name_ja": "奥志賀高原スキー場",
       "region": "Nagano",
       "prefecture_ja": "長野県",
       "snow_depth_cm": null,
@@ -2016,72 +2156,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0006we.htm"
-    },
-    {
-      "id": "r0171",
-      "name_ja": "戸狩温泉スキー場",
-      "region": "Nagano",
-      "prefecture_ja": "長野県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0171we.htm"
-    },
-    {
-      "id": "r0034",
-      "name_ja": "戸隠スキー場",
-      "region": "Nagano",
-      "prefecture_ja": "長野県",
-      "snow_depth_cm": 20,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": "人工雪",
-      "snow_quality": "Artificial Snow",
-      "slope_status_ja": "一部滑走可",
-      "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0034we.htm"
-    },
-    {
-      "id": "r0229",
-      "name_ja": "信州松本 野麦峠スキー場",
-      "region": "Nagano",
-      "prefecture_ja": "長野県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0229we.htm"
-    },
-    {
-      "id": "r0041",
-      "name_ja": "エイブル白馬五竜",
-      "region": "Nagano",
-      "prefecture_ja": "長野県",
-      "snow_depth_cm": 60,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": "湿雪",
-      "snow_quality": "Wet Snow",
-      "slope_status_ja": "一部滑走可",
-      "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0041we.htm"
-    },
-    {
-      "id": "r0847",
-      "name_ja": "やぶはら高原スキー場",
-      "region": "Nagano",
-      "prefecture_ja": "長野県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0847we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0160we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0160lc.htm"
     },
     {
       "id": "r0273",
@@ -2094,7 +2170,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0273we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0273we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0273lc.htm"
     },
     {
       "id": "r0143",
@@ -2107,7 +2184,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0143we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0143we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0143lc.htm"
     },
     {
       "id": "r0253",
@@ -2120,7 +2198,8 @@
       "snow_quality": "Wet Snow",
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0253we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0253we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0253lc.htm"
     },
     {
       "id": "r0028",
@@ -2133,11 +2212,12 @@
       "snow_quality": null,
       "slope_status_ja": "一時運休",
       "slope_status": "Suspended",
-      "source_url": "https://surfsnow.jp/guide/htm/r0028we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0028we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0028lc.htm"
     },
     {
-      "id": "r0105",
-      "name_ja": "佐久スキーガーデン「パラダ」北パラダスキー場",
+      "id": "r0006",
+      "name_ja": "いいづなリゾートスキー場",
       "region": "Nagano",
       "prefecture_ja": "長野県",
       "snow_depth_cm": null,
@@ -2146,20 +2226,78 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0105we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0006we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0006lc.htm"
     },
     {
-      "id": "r0027",
-      "name_ja": "スノーリゾート ロマンスの神様（旧 木島平スキー場）",
+      "id": "r0171",
+      "name_ja": "戸狩温泉スキー場",
       "region": "Nagano",
       "prefecture_ja": "長野県",
-      "snow_depth_cm": 0,
+      "snow_depth_cm": null,
       "daily_diff_cm": 0,
       "snow_quality_ja": null,
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0027we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0171we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0171lc.htm"
+    },
+    {
+      "id": "r0034",
+      "name_ja": "戸隠スキー場",
+      "region": "Nagano",
+      "prefecture_ja": "長野県",
+      "snow_depth_cm": 20,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": "人工雪",
+      "snow_quality": "Artificial Snow",
+      "slope_status_ja": "一部滑走可",
+      "slope_status": "Open (Partial)",
+      "source_url": "https://surfsnow.jp/guide/htm/r0034we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0034lc.htm"
+    },
+    {
+      "id": "r0229",
+      "name_ja": "信州松本 野麦峠スキー場",
+      "region": "Nagano",
+      "prefecture_ja": "長野県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0229we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0229lc.htm"
+    },
+    {
+      "id": "r0041",
+      "name_ja": "エイブル白馬五竜",
+      "region": "Nagano",
+      "prefecture_ja": "長野県",
+      "snow_depth_cm": 60,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": "湿雪",
+      "snow_quality": "Wet Snow",
+      "slope_status_ja": "一部滑走可",
+      "slope_status": "Open (Partial)",
+      "source_url": "https://surfsnow.jp/guide/htm/r0041we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0041lc.htm"
+    },
+    {
+      "id": "r0847",
+      "name_ja": "やぶはら高原スキー場",
+      "region": "Nagano",
+      "prefecture_ja": "長野県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0847we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0847lc.htm"
     },
     {
       "id": "r0111",
@@ -2172,24 +2310,12 @@
       "snow_quality": "Fresh Snow",
       "slope_status_ja": "一部滑走可",
       "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0111we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0111we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0111lc.htm"
     },
     {
-      "id": "r0010",
-      "name_ja": "白馬乗鞍温泉スキー場",
-      "region": "Nagano",
-      "prefecture_ja": "長野県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "シーズン終了",
-      "slope_status": "Season Ended",
-      "source_url": "https://surfsnow.jp/guide/htm/r0010we.htm"
-    },
-    {
-      "id": "r0866",
-      "name_ja": "駒ヶ根高原スキー場",
+      "id": "r0105",
+      "name_ja": "佐久スキーガーデン「パラダ」北パラダスキー場",
       "region": "Nagano",
       "prefecture_ja": "長野県",
       "snow_depth_cm": null,
@@ -2198,20 +2324,22 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0866we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0105we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0105lc.htm"
     },
     {
-      "id": "r0077",
-      "name_ja": "ブランシュたかやまスキーリゾート",
+      "id": "r0027",
+      "name_ja": "スノーリゾート ロマンスの神様（旧 木島平スキー場）",
       "region": "Nagano",
       "prefecture_ja": "長野県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": null,
+      "snow_depth_cm": 0,
+      "daily_diff_cm": 0,
       "snow_quality_ja": null,
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0077we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0027we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0027lc.htm"
     },
     {
       "id": "r0857",
@@ -2224,7 +2352,8 @@
       "snow_quality": "Artificial Snow",
       "slope_status_ja": "一部滑走可",
       "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0857we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0857we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0857lc.htm"
     },
     {
       "id": "r0334",
@@ -2237,7 +2366,8 @@
       "snow_quality": null,
       "slope_status_ja": "シーズン終了",
       "slope_status": "Season Ended",
-      "source_url": "https://surfsnow.jp/guide/htm/r0334we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0334we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0334lc.htm"
     },
     {
       "id": "r0061",
@@ -2250,7 +2380,50 @@
       "snow_quality": "Icy",
       "slope_status_ja": "一部滑走不可",
       "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0061we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0061we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0061lc.htm"
+    },
+    {
+      "id": "r0010",
+      "name_ja": "白馬乗鞍温泉スキー場",
+      "region": "Nagano",
+      "prefecture_ja": "長野県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "シーズン終了",
+      "slope_status": "Season Ended",
+      "source_url": "https://surfsnow.jp/guide/htm/r0010we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0010lc.htm"
+    },
+    {
+      "id": "r0866",
+      "name_ja": "駒ヶ根高原スキー場",
+      "region": "Nagano",
+      "prefecture_ja": "長野県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0866we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0866lc.htm"
+    },
+    {
+      "id": "r0077",
+      "name_ja": "ブランシュたかやまスキーリゾート",
+      "region": "Nagano",
+      "prefecture_ja": "長野県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": null,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0077we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0077lc.htm"
     },
     {
       "id": "r0845",
@@ -2263,20 +2436,8 @@
       "snow_quality": null,
       "slope_status_ja": "一部滑走可",
       "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0845we.htm"
-    },
-    {
-      "id": "r0840",
-      "name_ja": "八千穂高原スキー場",
-      "region": "Nagano",
-      "prefecture_ja": "長野県",
-      "snow_depth_cm": 45,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": "湿雪",
-      "snow_quality": "Wet Snow",
-      "slope_status_ja": "一部滑走可",
-      "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0840we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0845we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0845lc.htm"
     },
     {
       "id": "r0294",
@@ -2289,85 +2450,22 @@
       "snow_quality": null,
       "slope_status_ja": "一部滑走可",
       "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0294we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0294we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0294lc.htm"
     },
     {
-      "id": "r0280",
-      "name_ja": "志賀高原リゾート中央エリア（サンバレー～一の瀬）",
+      "id": "r0840",
+      "name_ja": "八千穂高原スキー場",
       "region": "Nagano",
       "prefecture_ja": "長野県",
-      "snow_depth_cm": null,
+      "snow_depth_cm": 45,
       "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0280we.htm"
-    },
-    {
-      "id": "r0862",
-      "name_ja": "中央アルプス千畳敷スキー場",
-      "region": "Nagano",
-      "prefecture_ja": "長野県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": null,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": null,
-      "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0862we.htm"
-    },
-    {
-      "id": "r0843",
-      "name_ja": "白樺高原国際スキー場",
-      "region": "Nagano",
-      "prefecture_ja": "長野県",
-      "snow_depth_cm": 50,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": "人工雪",
-      "snow_quality": "Artificial Snow",
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0843we.htm"
-    },
-    {
-      "id": "r0326",
-      "name_ja": "White Resort 白馬さのさか",
-      "region": "Nagano",
-      "prefecture_ja": "長野県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "シーズン終了",
-      "slope_status": "Season Ended",
-      "source_url": "https://surfsnow.jp/guide/htm/r0326we.htm"
-    },
-    {
-      "id": "r0856",
-      "name_ja": "さかえ倶楽部スキー場",
-      "region": "Nagano",
-      "prefecture_ja": "長野県",
-      "snow_depth_cm": 10,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "滑走不可",
-      "slope_status": "Closed",
-      "source_url": "https://surfsnow.jp/guide/htm/r0856we.htm"
-    },
-    {
-      "id": "r0051",
-      "name_ja": "黒姫高原スノーパーク",
-      "region": "Nagano",
-      "prefecture_ja": "長野県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0051we.htm"
+      "snow_quality_ja": "湿雪",
+      "snow_quality": "Wet Snow",
+      "slope_status_ja": "一部滑走可",
+      "slope_status": "Open (Partial)",
+      "source_url": "https://surfsnow.jp/guide/htm/r0840we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0840lc.htm"
     },
     {
       "id": "r0958",
@@ -2380,7 +2478,8 @@
       "snow_quality": null,
       "slope_status_ja": null,
       "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0958we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0958we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0958lc.htm"
     },
     {
       "id": "r0066",
@@ -2393,7 +2492,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0066we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0066we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0066lc.htm"
     },
     {
       "id": "r0144",
@@ -2406,7 +2506,8 @@
       "snow_quality": null,
       "slope_status_ja": "一部滑走可",
       "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0144we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0144we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0144lc.htm"
     },
     {
       "id": "r0187",
@@ -2419,7 +2520,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0187we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0187we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0187lc.htm"
     },
     {
       "id": "r0262",
@@ -2432,7 +2534,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0262we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0262we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0262lc.htm"
     },
     {
       "id": "r0844",
@@ -2445,7 +2548,8 @@
       "snow_quality": "Dry Snow",
       "slope_status_ja": "一部滑走可",
       "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0844we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0844we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0844lc.htm"
     },
     {
       "id": "r0017",
@@ -2458,7 +2562,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0017we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0017we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0017lc.htm"
     },
     {
       "id": "r0863",
@@ -2471,7 +2576,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0863we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0863we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0863lc.htm"
     },
     {
       "id": "r0979",
@@ -2484,11 +2590,12 @@
       "snow_quality": null,
       "slope_status_ja": "一部滑走可",
       "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0979we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0979we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0979lc.htm"
     },
     {
-      "id": "r0861",
-      "name_ja": "富士見高原スキー場",
+      "id": "r0280",
+      "name_ja": "志賀高原リゾート中央エリア（サンバレー～一の瀬）",
       "region": "Nagano",
       "prefecture_ja": "長野県",
       "snow_depth_cm": null,
@@ -2497,76 +2604,12 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0861we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0280we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0280lc.htm"
     },
     {
-      "id": "r0865",
-      "name_ja": "峰の原高原スキー場",
-      "region": "Nagano",
-      "prefecture_ja": "長野県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0865we.htm"
-    },
-    {
-      "id": "r1022",
-      "name_ja": "横手山・渋峠スキー場",
-      "region": "Nagano",
-      "prefecture_ja": "長野県",
-      "snow_depth_cm": 20,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "一部滑走可",
-      "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r1022we.htm"
-    },
-    {
-      "id": "r0859",
-      "name_ja": "池の平スノーパーク",
-      "region": "Nagano",
-      "prefecture_ja": "長野県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0859we.htm"
-    },
-    {
-      "id": "r0855",
-      "name_ja": "武石番所ヶ原スキー場",
-      "region": "Nagano",
-      "prefecture_ja": "長野県",
-      "snow_depth_cm": null,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": null,
-      "snow_quality": null,
-      "slope_status_ja": "オープン前",
-      "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0855we.htm"
-    },
-    {
-      "id": "r0842",
-      "name_ja": "しらかば2in1スキー場",
-      "region": "Nagano",
-      "prefecture_ja": "長野県",
-      "snow_depth_cm": 50,
-      "daily_diff_cm": 0,
-      "snow_quality_ja": "人工雪",
-      "snow_quality": "Artificial Snow",
-      "slope_status_ja": "一部滑走可",
-      "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0842we.htm"
-    },
-    {
-      "id": "r0849",
-      "name_ja": "信州開田高原マイアスキー場",
+      "id": "r0862",
+      "name_ja": "中央アルプス千畳敷スキー場",
       "region": "Nagano",
       "prefecture_ja": "長野県",
       "snow_depth_cm": null,
@@ -2575,7 +2618,64 @@
       "snow_quality": null,
       "slope_status_ja": null,
       "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0849we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0862we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0862lc.htm"
+    },
+    {
+      "id": "r0843",
+      "name_ja": "白樺高原国際スキー場",
+      "region": "Nagano",
+      "prefecture_ja": "長野県",
+      "snow_depth_cm": 50,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": "人工雪",
+      "snow_quality": "Artificial Snow",
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0843we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0843lc.htm"
+    },
+    {
+      "id": "r0326",
+      "name_ja": "White Resort 白馬さのさか",
+      "region": "Nagano",
+      "prefecture_ja": "長野県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "シーズン終了",
+      "slope_status": "Season Ended",
+      "source_url": "https://surfsnow.jp/guide/htm/r0326we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0326lc.htm"
+    },
+    {
+      "id": "r0856",
+      "name_ja": "さかえ倶楽部スキー場",
+      "region": "Nagano",
+      "prefecture_ja": "長野県",
+      "snow_depth_cm": 10,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "滑走不可",
+      "slope_status": "Closed",
+      "source_url": "https://surfsnow.jp/guide/htm/r0856we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0856lc.htm"
+    },
+    {
+      "id": "r0051",
+      "name_ja": "黒姫高原スノーパーク",
+      "region": "Nagano",
+      "prefecture_ja": "長野県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0051we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0051lc.htm"
     },
     {
       "id": "r1021",
@@ -2588,7 +2688,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r1021we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r1021we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r1021lc.htm"
     },
     {
       "id": "r0949",
@@ -2601,7 +2702,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0949we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0949we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0949lc.htm"
     },
     {
       "id": "r0848",
@@ -2614,7 +2716,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0848we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0848we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0848lc.htm"
     },
     {
       "id": "r0196",
@@ -2627,7 +2730,8 @@
       "snow_quality": null,
       "slope_status_ja": "一部滑走可",
       "slope_status": "Open (Partial)",
-      "source_url": "https://surfsnow.jp/guide/htm/r0196we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0196we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0196lc.htm"
     },
     {
       "id": "r0854",
@@ -2640,7 +2744,8 @@
       "snow_quality": "Artificial Snow",
       "slope_status_ja": "シーズン終了",
       "slope_status": "Season Ended",
-      "source_url": "https://surfsnow.jp/guide/htm/r0854we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0854we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0854lc.htm"
     },
     {
       "id": "r0023",
@@ -2653,7 +2758,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0023we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0023we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0023lc.htm"
     },
     {
       "id": "r0864",
@@ -2666,7 +2772,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0864we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0864we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0864lc.htm"
     },
     {
       "id": "r0860",
@@ -2679,7 +2786,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0860we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0860we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0860lc.htm"
     },
     {
       "id": "r0836",
@@ -2692,7 +2800,106 @@
       "snow_quality": null,
       "slope_status_ja": null,
       "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r0836we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0836we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0836lc.htm"
+    },
+    {
+      "id": "r0861",
+      "name_ja": "富士見高原スキー場",
+      "region": "Nagano",
+      "prefecture_ja": "長野県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0861we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0861lc.htm"
+    },
+    {
+      "id": "r0865",
+      "name_ja": "峰の原高原スキー場",
+      "region": "Nagano",
+      "prefecture_ja": "長野県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0865we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0865lc.htm"
+    },
+    {
+      "id": "r1022",
+      "name_ja": "横手山・渋峠スキー場",
+      "region": "Nagano",
+      "prefecture_ja": "長野県",
+      "snow_depth_cm": 20,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "一部滑走可",
+      "slope_status": "Open (Partial)",
+      "source_url": "https://surfsnow.jp/guide/htm/r1022we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r1022lc.htm"
+    },
+    {
+      "id": "r0859",
+      "name_ja": "池の平スノーパーク",
+      "region": "Nagano",
+      "prefecture_ja": "長野県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0859we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0859lc.htm"
+    },
+    {
+      "id": "r0855",
+      "name_ja": "武石番所ヶ原スキー場",
+      "region": "Nagano",
+      "prefecture_ja": "長野県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": "オープン前",
+      "slope_status": "Pre-season",
+      "source_url": "https://surfsnow.jp/guide/htm/r0855we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0855lc.htm"
+    },
+    {
+      "id": "r0842",
+      "name_ja": "しらかば2in1スキー場",
+      "region": "Nagano",
+      "prefecture_ja": "長野県",
+      "snow_depth_cm": 50,
+      "daily_diff_cm": 0,
+      "snow_quality_ja": "人工雪",
+      "snow_quality": "Artificial Snow",
+      "slope_status_ja": "一部滑走可",
+      "slope_status": "Open (Partial)",
+      "source_url": "https://surfsnow.jp/guide/htm/r0842we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0842lc.htm"
+    },
+    {
+      "id": "r0849",
+      "name_ja": "信州開田高原マイアスキー場",
+      "region": "Nagano",
+      "prefecture_ja": "長野県",
+      "snow_depth_cm": null,
+      "daily_diff_cm": null,
+      "snow_quality_ja": null,
+      "snow_quality": null,
+      "slope_status_ja": null,
+      "slope_status": "Pending",
+      "source_url": "https://surfsnow.jp/guide/htm/r0849we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0849lc.htm"
     },
     {
       "id": "r1004",
@@ -2705,7 +2912,8 @@
       "snow_quality": null,
       "slope_status_ja": null,
       "slope_status": "Pending",
-      "source_url": "https://surfsnow.jp/guide/htm/r1004we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r1004we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r1004lc.htm"
     },
     {
       "id": "r0851",
@@ -2718,7 +2926,8 @@
       "snow_quality": null,
       "slope_status_ja": "オープン前",
       "slope_status": "Pre-season",
-      "source_url": "https://surfsnow.jp/guide/htm/r0851we.htm"
+      "source_url": "https://surfsnow.jp/guide/htm/r0851we.htm",
+      "live_cam_url": "https://surfsnow.jp/guide/htm/r0851lc.htm"
     }
   ]
 }
