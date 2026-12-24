@@ -1,49 +1,152 @@
-// Maps IDs from scrape_snow.py to the IDs in RESORTS
-    const SCRAPER_ID_MAP = {
-      'hakuba-goryu': 'able-hakuba-goryu',
-      'hakuba-happo-one': 'hakuba-happo-one',
-      'tsugaike': 'tsugaike',
-      'shiga-kogen': 'shiga-kogen',
-      'nozawa-onsen': 'nozawa-onsen',
-      'kagura': 'kagura',
-      'naeba': 'naeba',
-      'zao-onsen': 'zao-onsen',
+const PREF_JA_TO_EN = {
+      '青森県': 'Aomori',
+      '岩手県': 'Iwate',
+      '秋田県': 'Akita',
+      '山形県': 'Yamagata',
+      '宮城県': 'Miyagi',
+      '福島県': 'Fukushima',
+      '新潟県': 'Niigata',
+      '長野県': 'Nagano',
     };
+
+    const PREF_COORDS = {
+      Aomori: [40.8222, 140.7474],
+      Iwate: [39.7036, 141.1527],
+      Akita: [39.7186, 140.1024],
+      Yamagata: [38.2404, 140.3633],
+      Miyagi: [38.2682, 140.8694],
+      Fukushima: [37.7503, 140.4676],
+      Niigata: [37.9162, 139.0364],
+      Nagano: [36.6513, 138.1810],
+    };
+
+    const JA_TO_LOCAL_ID = {
+      '白馬五竜': 'able-hakuba-goryu',
+      '八方尾根': 'hakuba-happo-one',
+      '栂池': 'tsugaike',
+      '志賀高原': 'shiga-kogen',
+      '野沢温泉': 'nozawa-onsen',
+      'コルチナ': 'hakuba-cortina',
+      '岩岳': 'hakuba-iwatake',
+      '乗鞍温泉': 'hakuba-norikura',
+      '爺ガ岳': 'jigatake',
+      '鹿島槍': 'kashimayari',
+      'かぐら': 'kagura',
+      'ガーラ湯沢': 'gala-yuzawa',
+      '石打丸山': 'ishiuchi-maruyama',
+      '湯沢高原': 'yuzawa-kogen',
+      '苗場': 'naeba',
+      '蔵王温泉': 'zao-onsen',
+      '八甲田': 'hakkoda',
+      '安比高原': 'appi-kogen',
+      '夏油高原': 'geto-kogen',
+      '雫石': 'shizukuishi',
+      'たざわ湖': 'tazawako',
+      '天元台': 'tengendai-kogen',
+      '月山': 'gassan',
+      'ネコマ': 'nekoma-mountain',
+      'グランデコ': 'grandeco',
+      '猪苗代': 'inawashiro',
+      '赤倉観光': 'myoko-akakura-kanko',
+      '妙高杉ノ原': 'myoko-suginohara',
+      'ロッテアライ': 'lotte-arai',
+      '舞子': 'maiko',
+      '岩原': 'iwappara',
+      'シャルマン火打': 'charmant-hiuchi',
+      '関温泉': 'seki-onsen',
+      '斑尾': 'madarao',
+      'タングラム': 'tangram',
+      '竜王': 'ryuoo',
+      '軽井沢プリンス': 'karuizawa-prince',
+      '菅平': 'sugadaira-kogen',
+    };
+
+    function formatUpdatedDate(isoStr) {
+      if (!isoStr) return 'Latest update';
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return isoStr;
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
 
     async function loadLiveSnowData() {
       try {
         const res = await fetch('./snow_data.json?t=' + Date.now());
         if (!res.ok) return;
         const payload = await res.json();
-        if (!payload.resorts) return;
+        if (!Array.isArray(payload.resorts) || payload.resorts.length === 0) return;
 
-        let updatedCount = 0;
+        const updatedLabel = `SURF&SNOW (${formatUpdatedDate(payload.updated_at)})`;
 
-        Object.entries(payload.resorts).forEach(([scraperId, live]) => {
-          const localId = SCRAPER_ID_MAP[scraperId] || scraperId;
-          const resort = RESORTS.find(r => r.id === localId);
-          if (!resort || !live) return;
+        payload.resorts.forEach(item => {
+          const prefEn = PREF_JA_TO_EN[item.prefecture_ja] || item.region;
+          const depth = item.snow_depth_cm;
+          const diffText = item.daily_diff_cm != null
+            ? `${item.daily_diff_cm > 0 ? '+' : ''}${item.daily_diff_cm} cm vs prev day`
+            : null;
+          const qualityText = item.snow_quality ? `Snow quality: ${item.snow_quality}` : null;
+          const noteParts = [diffText, qualityText].filter(Boolean);
 
-          if (live.top_cm != null) resort.summitSnow = live.top_cm;
-          if (live.base_cm != null) resort.baseSnow = live.base_cm;
-          if (live.report_date) resort.updated = live.report_date;
-          if (live.source_url) {
-            resort.source = `SnowJapan Live Scraper (${live.report_date || 'latest'}) — ${live.source_url}`;
+          // Match Japanese name against our curated resorts list
+          let localResort = null;
+          for (const [jaKey, localId] of Object.entries(JA_TO_LOCAL_ID)) {
+            if (item.name_ja && item.name_ja.includes(jaKey)) {
+              localResort = RESORTS.find(r => r.id === localId);
+              if (localResort) break;
+            }
           }
-          if (live.top_cm != null || live.base_cm != null) {
-            resort.verified = true;
-            updatedCount++;
-          }
-          if (live.new_cm != null) {
-            resort.note = `Latest scraped report: +${live.new_cm} cm new snowfall.` + (resort.note ? ` ${resort.note}` : '');
+
+          if (localResort) {
+            localResort.verified = depth != null;
+            localResort.summitSnow = depth;
+            localResort.baseSnow = depth;
+            localResort.summitLabel = 'Official Snow Depth (積雪深)';
+            localResort.baseLabel = item.snow_quality ? `Quality: ${item.snow_quality}` : 'SURF&SNOW reported depth';
+            localResort.status = item.slope_status || localResort.status;
+            localResort.updated = updatedLabel;
+            localResort.note = noteParts.length ? noteParts.join(' · ') : `Live data from SURF&SNOW (${item.name_ja}).`;
+            localResort.source = `SURF&SNOW — ${item.source_url}`;
+            if (!localResort.website || localResort.website.includes('google.com/search')) {
+              localResort.website = item.source_url;
+            }
+          } else {
+            const [lat, lon] = PREF_COORDS[prefEn] || [36.6513, 138.1810];
+            RESORTS.push({
+              id: `ss-${item.id}`,
+              name: item.name_ja,
+              region: item.region,
+              prefecture: prefEn,
+              area: `${prefEn}, ${item.region}`,
+              lat,
+              lon,
+              verified: depth != null,
+              status: item.slope_status || 'Check Official Site',
+              updated: updatedLabel,
+              summitSnow: depth,
+              baseSnow: depth,
+              summitLabel: 'Official Snow Depth (積雪深)',
+              baseLabel: item.snow_quality ? `Quality: ${item.snow_quality}` : 'SURF&SNOW reported depth',
+              openSlopes: null,
+              openLifts: null,
+              note: noteParts.length ? noteParts.join(' · ') : 'Listed from SURF&SNOW. Approximate coordinates used for weather forecast.',
+              station: `See Google Maps directions for ${item.name_ja}`,
+              website: item.source_url,
+              source: `SURF&SNOW — ${item.source_url}`,
+            });
           }
         });
 
-        if (updatedCount > 0) {
-          renderDirectory();
-          if (state.activeResortId) {
-            openResortProfile(state.activeResortId);
+        // Update top header badge
+        document.querySelectorAll('header span').forEach(el => {
+          if (el.textContent.includes('Verified Snapshot')) {
+            el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Live SURF&SNOW (${payload.resorts.length} resorts) + Open-Meteo Forecast`;
           }
+        });
+
+        renderRegionTabs();
+        renderPrefectureControls();
+        renderDirectory();
+        if (state.activeResortId) {
+          openResortProfile(state.activeResortId);
         }
       } catch (err) {
         console.warn('Could not load snow_data.json; using embedded snapshot:', err);
